@@ -194,7 +194,7 @@ body,.gap small{font-weight:600}main{will-change:transform}
 /* 주보 재료: 시트처럼 보스·재료·캐릭터 칸이 빈틈없이 맞물린다.
    --n은 한 줄의 칸 수(재료 한 칸 + 가장 많은 재료의 캐릭터 다섯), --cell은 그 한 칸의 너비 */
 .boss{--cut:color-mix(in srgb,var(--line) 80%,var(--ink));--who:150px;--n:6;--cell:calc((100cqw - var(--who))/var(--n));container-type:inline-size;grid-template-columns:var(--who) minmax(0,1fr);border:1px solid var(--cut)}
-/* 보스 칸과 재료 칸 사이의 나라 색 띠 */.who{position:relative;border-right:10px solid var(--land);box-shadow:1px 0 var(--cut)}.who h3{border-top:1px solid var(--cut)}.who .art{padding:8px}
+.who{border-right:1px solid var(--cut)}.who h3{border-top:1px solid var(--cut);box-shadow:inset -10px 0 var(--land);padding-right:14px}/* 이름칸 오른쪽은 나라 색 */.who .art{padding:8px}
 .boss>div:last-child{display:grid}
 @media(min-width:601px){.boss.part>div:last-child{align-content:start}.part .mat:last-child{border-bottom:1px solid var(--cut)}.boss.part .art{padding:4px 12px}}/* 검색 결과: 재료가 한두 줄이어도 칸이 늘어나지 않게 */
 .mat{display:grid;grid-template-columns:var(--cell) minmax(0,1fr);background:linear-gradient(#c79d62,#c79d62) 0 0/var(--cell) 100% no-repeat}.mat+.mat{border-color:var(--cut)}
@@ -203,7 +203,7 @@ body,.gap small{font-weight:600}main{will-change:transform}
 .mat .t{display:grid;grid-template-rows:auto 1fr;align-items:center;padding-bottom:2px;font-size:min(15px,calc(var(--cell)*.21));letter-spacing:-.05em;line-height:1.2;text-wrap:balance}
 .mat .t>span{border-radius:0;margin:0}.mat .t+.t{box-shadow:-1px 0 var(--cut)}.mat .me>span{outline-offset:-3px}
 @media(max-width:600px){
-.boss{--who:0px;grid-template-columns:minmax(0,1fr)}.who{border-right:0;border-bottom:8px solid var(--land);box-shadow:0 1px var(--cut)}.who h3{border-top:0;border-left:1px solid var(--cut)}.who .art{padding:6px}
+.boss{--who:0px;grid-template-columns:minmax(0,1fr)}.who{border-right:0;border-bottom:1px solid var(--cut)}.who h3{border-top:0;border-left:1px solid var(--cut)}.who .art{padding:6px}
 .sx{padding:12px 6px;gap:8px}.ring{width:100%;max-width:104px}.ring b{font-size:17px}.sx p{column-gap:7px;font-size:14px}.sx em::before{width:7px;height:7px;margin-right:3px}}
 /* 폭이 아주 좁은 휴대폰은 한 칸이 너무 작아져서 캐릭터를 네 명씩 놓는다 */
 @media(max-width:380px){.boss{--n:5}}
