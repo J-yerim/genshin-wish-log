@@ -142,7 +142,7 @@ dialog::backdrop{background:#070b24b3}
 .dh{background-blend-mode:multiply;text-shadow:0 1px 3px #0009;display:grid;grid-template-columns:132px minmax(0,1fr) 44px;gap:18px;align-items:end;color:#fff;padding:18px 16px 0 20px}
 .dh h2{font-size:28px;padding-bottom:4px}.dh p{padding-bottom:18px}
 /* 명함이 있으면 위쪽 전체에 깔고, 등급은 맨 아랫줄 색으로 알린다 */
-.dh.card{text-shadow:0 0 2px #000d,0 1px 3px #000c,0 0 8px #0008;background:var(--card) 50%/cover,var(--grade);background-blend-mode:normal;position:relative}
+.dh.card{text-shadow:0 0 2px #000d,0 1px 3px #000c,0 0 8px #0008;background:var(--card) 50%/cover,var(--mini,none) 50%/cover,var(--grade);background-blend-mode:normal;position:relative}
 .dh.card::after{content:'';position:absolute;inset:auto 0 0;height:4px;background:var(--line)}.dh.s5{--grade:var(--five);--line:#e0a95a}.dh.s4{--grade:var(--four);--line:#a883c6}
 .dh.card p{font-weight:700;text-shadow:0 0 2px #000,0 0 3px #000d,0 1px 4px #000c}.dh.card button{background:#0b102699}
 .dh button{align-self:start;width:44px;height:44px;border:0;border-radius:50%;background:#0004;font-size:22px;color:#fff}
@@ -264,6 +264,7 @@ body,.gap small{font-weight:600}main{will-change:transform}
 <dialog id="packs" aria-labelledby="pn"></dialog>
 <dialog id="dlg" aria-labelledby="dn"></dialog>
 <script src="data.js"></script>
+<script src="cards/mini.js" defer></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -445,9 +446,31 @@ function route(){
   if(from)el.querySelectorAll(`[data-c="${from}"]`).forEach(b=>b.classList.add('me'));
   el.scrollIntoView();
 }
+// 명함: 아주 작은 그림(CARD_MINI)을 먼저 깔고 큰 그림이 오면 덮는다. 큰 그림은 화면에 보이는 캐릭터 것부터 두 장씩 미리 받고, 누르는 순간에는 차례를 기다리지 않고 받는다
+const pics={}, wait=[];
+let busy=0, soon;
+const card=n=>{const i=ICONS.indexOf(n), m=window.CARD_MINI?.[i];return `--card:url(cards/${i}.webp)${m?`;--mini:url(data:image/webp;base64,${m})`:''}`};
+function getCard(n,rush){
+  const i=ICONS.indexOf(n);
+  if(pics[i]||!CARDS.includes(n))return;
+  const p=pics[i]=new Image();
+  busy++;
+  p.onload=p.onerror=e=>{busy--;if(e.type==='error')delete pics[i];nextCard()};
+  p.fetchPriority=rush?'high':'low';
+  p.src=`cards/${i}.webp`;
+}
+function nextCard(){while(busy<2&&wait.length)getCard(wait.shift())}
+function seenCards(){
+  if(document.readyState!=='complete'||navigator.connection?.saveData)return;
+  wait.length=0;
+  document.querySelectorAll('[data-c]').forEach(b=>{const r=b.getBoundingClientRect();if(r.width&&r.bottom>0&&r.top<innerHeight)wait.push(b.dataset.c)});
+  nextCard();
+}
+const lookCards=()=>{clearTimeout(soon);soon=setTimeout(seenCards,200)};
 function open(n){
   const c=info(n), l=last(c);
-  $('dlg').innerHTML=`<div class="dh${CARDS.includes(n)?` card s${c.star}" style="--card:url(cards/${ICONS.indexOf(n)}.webp)`:`" style="${bg(n)}`}">${icon(n)}<div><h2 id="dn">${n}</h2><p>${c.star?born(c):'여행자'}</p></div><button data-x aria-label="닫기">×</button></div>
+  getCard(n,true);
+  $('dlg').innerHTML=`<div class="dh${CARDS.includes(n)?` card s${c.star}" style="${card(n)}`:`" style="${bg(n)}`}">${icon(n)}<div><h2 id="dn">${n}</h2><p>${c.star?born(c):'여행자'}</p></div><button data-x aria-label="닫기">×</button></div>
   <div class="db">${c.star?`<div><h3>${l?`마지막 기원: ${ago(l.v)?ago(l.v)+'버전 이전':'이번 버전'}`:'기원 기록 없음'}</h3>${l?`<p class="note" style="margin-bottom:10px">지금까지 총 ${c.runs.length}회. 버전을 누르면 그 버전의 기원 기록으로 이동</p><ul class="hist">${[...c.runs].reverse().map(r=>`<li><button data-go="${r.v}" data-n="${n}" aria-label="${r.v} ${r.half} 기원 기록 보기">${r.v} ${r.half}${r.pack?' '+pk(r.v):''}</button></li>`).join('')}</ul>`:'<p class="note">시트의 기원 기록에 나온 적이 없는 캐릭터예요.</p>'}</div>`:''}
   <div><h3>주간 보스 재료</h3>${c.mats.length?'<p class="note" style="margin-bottom:10px">보스를 누르면 주보 재료로 이동</p>'+c.mats.map(([i,j])=>`<button class="go" data-boss="${i+1}" data-n="${n}" aria-label="${BOSS_NAMES[i]} 주보 재료 보기"><span>${art(i)}</span>${mat(i,j)}<b>${BOSS_NAMES[i]}</b></button>`).join(''):'<p class="note">시트에 아직 재료가 없어요.</p>'}</div></div>`;
   if(!$('dlg').open)$('dlg').showModal();
@@ -680,6 +703,9 @@ document.addEventListener('click',e=>{
 $('q').addEventListener('input',search);$('q').addEventListener('focus',search);
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)$('hits').querySelector('button')?.click();if(e.key==='Escape')$('hits').hidden=true});
 addEventListener('hashchange',route);
+for(const t of ['pointerover','pointerdown'])document.addEventListener(t,e=>{const b=e.target.closest('[data-c]');if(b)getCard(b.dataset.c,true)});
+addEventListener('scroll',lookCards,{passive:true});addEventListener('load',lookCards);
+new MutationObserver(lookCards).observe(document.body,{childList:true,subtree:true});
 hero();route();
 window.claude?.use('downloads'); // 미리 불러 두면 저장 버튼이 바로 반응한다
 }
