@@ -68,8 +68,10 @@ main{padding-block:34px 72px}
 .key{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0 0 22px;padding:0;color:var(--soft);font-size:15px}
 .key li{display:flex;align-items:center;gap:8px}.key em{display:inline-flex;align-items:center;justify-content:center;flex:none;height:18px;min-width:20px;padding:0 5px;border-radius:5px;color:#fff;background:light-dark(#10163ab8,#4a5590)}.key em svg{display:block;height:9.84px;fill:#fff}
 
-.ic{display:block;aspect-ratio:1;background:url(chars.webp) 0 0/1200% auto no-repeat}
-.no{display:grid;place-items:center;background:none;color:#fff;font:700 24px Hahmlet,serif}
+/* 캐릭터 그림. 뒤에 매듭 무늬를 깐다(무늬는 칸과 크기가 같아서 캐릭터마다 바뀌는 위치 값의 영향을 받지 않는다) */
+.ic{display:block;aspect-ratio:1;background:url(chars.webp) 0 0/1200% auto no-repeat,url(pattern.webp) 0 0/100% 100% no-repeat}
+.no{display:grid;place-items:center;background:url(pattern.webp) 0 0/100% 100% no-repeat;color:#fff;font:700 24px Hahmlet,serif}
+.dh .ic,.wait>div .ic{background-image:url(chars.webp),url(knot.webp)}.dh .no,.wait>div .no{background-image:url(knot.webp)}/* 바탕이 옆으로 이어지는 곳은 네모난 테두리가 보이지 않게 매듭만 */
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,72px);gap:10px 8px;align-items:start}
 .t{border:0;padding:0;background:none;font-size:13px;line-height:1.25;text-align:center}
 .t>span{display:block;border-radius:8px;overflow:hidden;position:relative;margin-bottom:5px}
@@ -104,8 +106,8 @@ main{padding-block:34px 72px}
 .mat+.mat{border-top:1px solid var(--line)}
 .mat .me>span,.log .me>span{outline:3px solid var(--hit);outline-offset:2px}
 /* 재료 칸: 게임 아이템 칸처럼 금색 바탕에 흰 삼각형 매듭 무늬를 은은하게 */
-.mi{display:grid;align-items:center;width:60px;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#c79d62;position:relative}.mi::before{content:"";position:absolute;inset:0;background:url(pattern.webp) 50%/contain no-repeat;opacity:.3}
-.mi i{position:relative;width:88%;margin:auto;aspect-ratio:1;background:url(mats.webp) 0 0/900% auto no-repeat}
+.mi{display:grid;align-items:center;width:60px;aspect-ratio:1;border-radius:8px;overflow:hidden;background:url(pattern.webp) 50%/cover #c79d62}
+.mi i{width:88%;margin:auto;aspect-ratio:1;background:url(mats.webp) 0 0/900% auto no-repeat}
 .boss.on{outline:3px solid var(--gold);outline-offset:3px}
 
 /* 성비: 고리 세 칸. --w는 여캐의 비율(%) */
@@ -423,7 +425,7 @@ async function drawRerun(){
   const rows=vs.map(v=>({v,groups:ks.map(k=>({k,a:cell(v,k)})).filter(g=>g.a.length)}));
   const names=[...new Set(vs.flatMap(v=>(LANDS[v[0]]??[]).map(l=>l[1])))];
   const text=[...new Set($('main').textContent+'원신 복각 정리버전 기준마지막 기원 이후 지난·숫자는 총 횟수0123456789.')].join('');
-  const [sheet,...logos]=await Promise.all([picture('chars.webp'),...names.map(n=>picture(`nation/${n}.png`)),
+  const [sheet,knot,...logos]=await Promise.all([picture('chars.webp'),picture('pattern.webp'),...names.map(n=>picture(`nation/${n}.png`)),
     ...[`700 20px ${NG}`,`700 50px ${HM}`].map(f=>document.fonts.load(f,text).catch(()=>{}))]);
   const logo=Object.fromEntries(names.map((n,i)=>[n,logos[i]]));
   const cv=document.createElement('canvas'), c=cv.getContext('2d');
@@ -450,7 +452,7 @@ async function drawRerun(){
   const cellPx=sheet.width/12;
   const face=(ch,x,y,v,mark)=>{
     c.save();c.beginPath();c.roundRect(x,y,T,T,14);c.clip();
-    c.fillStyle=ch.star===4?grad(x,y,'#5c5289','#a883c6'):grad(x,y,'#9a6432','#e0a95a');c.fillRect(x,y,T,T);
+    c.fillStyle=ch.star===4?grad(x,y,'#5c5289','#a883c6'):grad(x,y,'#9a6432','#e0a95a');c.fillRect(x,y,T,T);c.drawImage(knot,x,y,T,T);
     const i=ICONS.indexOf(ch.n);
     if(i<0)put(ch.n[0],x+T/2,y+T/2+13,`700 38px ${HM}`,'#fff','center');
     else c.drawImage(sheet,i%12*cellPx,(i/12|0)*cellPx,cellPx,cellPx,x,y,T,T);
@@ -492,7 +494,7 @@ async function drawRerun(){
 async function drawWide(){
   const NG="'Noto Sans KR',system-ui,sans-serif", INK='#161c3a', SOFT='#525a7c', PAD=44, HEAD=112, main=$('main');
   const logos=[...new Set([...main.querySelectorAll('.nat img')].map(i=>i.getAttribute('src')))];
-  const [sheet,...pics]=await Promise.all([picture('chars.webp'),...logos.map(picture),document.fonts.ready,
+  const [sheet,knot,...pics]=await Promise.all([picture('chars.webp'),picture('pattern.webp'),...logos.map(picture),document.fonts.ready,
     ...[`600 17px ${NG}`,'700 34px Hahmlet'].map(f=>document.fonts.load(f,'원신 복각 정리버전 기준전체한정성묶음·귀환 기원숫자는 총 횟수0123456789.').catch(()=>{}))]);
   const rows=[...main.querySelectorAll('.row')].filter(r=>r.offsetWidth), box=rows.map(r=>r.getBoundingClientRect());
   const L=Math.min(...box.map(b=>b.left)), R=Math.max(...box.map(b=>b.right)), top=box[0].top, end=Math.max(...box.map(b=>b.bottom));
@@ -523,7 +525,7 @@ async function drawWide(){
     const n=t.dataset.c, e=t.firstElementChild, b=at(e), i=ICONS.indexOf(n), [from,to]=info(n).star===4?['#5c5289','#a883c6']:['#9a6432','#e0a95a'];
     c.save();shape(e,b);c.clip();
     // linear-gradient(160deg)
-    const g=c.createLinearGradient(b.x+b.w*.281,b.y-b.h*.102,b.x+b.w*.719,b.y+b.h*1.102);g.addColorStop(0,from);g.addColorStop(1,to);c.fillStyle=g;c.fillRect(b.x,b.y,b.w,b.h);
+    const g=c.createLinearGradient(b.x+b.w*.281,b.y-b.h*.102,b.x+b.w*.719,b.y+b.h*1.102);g.addColorStop(0,from);g.addColorStop(1,to);c.fillStyle=g;c.fillRect(b.x,b.y,b.w,b.h);c.drawImage(knot,b.x,b.y,b.w,b.h);
     if(i>=0)c.drawImage(sheet,i%12*px,(i/12|0)*px,px,px,b.x,b.y,b.w,b.h);
     const em=e.querySelector('em'), pk=e.querySelector('.pk');
     if(em){c.fillStyle='#10163ab8';shape(em,at(em));c.fill();glyphs(em.querySelector('svg'))}
