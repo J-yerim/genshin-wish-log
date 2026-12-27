@@ -441,8 +441,8 @@ function route(){
 function open(n){
   const c=info(n), l=last(c);
   $('dlg').innerHTML=`<div class="dh" style="${bg(n)}">${icon(n)}<div><h2 id="dn">${n}</h2><p>${c.star?c.star+'성':'여행자'}${c.gen?` · ${c.gen}버전대 등장`:''}</p></div><button data-x aria-label="닫기">×</button></div>
-  <div class="db">${c.star?`<div><h3>${l?`마지막 기원: ${ago(l.v)?ago(l.v)+'버전 이전':'이번 버전'}`:'기원 기록 없음'}</h3>${l?`<p class="note" style="margin-bottom:10px">지금까지 총 ${c.runs.length}회. 버전을 누르면 그 버전의 기원 기록으로 이동해요.</p><ul class="hist">${[...c.runs].reverse().map(r=>`<li><button data-go="${r.v}" data-n="${n}" aria-label="${r.v} ${r.half} 기원 기록 보기">${r.v} ${r.half}${r.pack?' '+pk(r.v):''}</button></li>`).join('')}</ul>`:'<p class="note">시트의 기원 기록에 나온 적이 없는 캐릭터예요.</p>'}</div>`:''}
-  <div><h3>주간 보스 재료</h3>${c.mats.length?'<p class="note" style="margin-bottom:10px">보스를 누르면 주보 재료로 이동해요.</p>'+c.mats.map(([i,j])=>`<button class="go" data-boss="${i+1}" data-n="${n}" aria-label="${BOSS_NAMES[i]} 주보 재료 보기"><span>${art(i)}</span>${mat(i,j)}<b>${BOSS_NAMES[i]}</b></button>`).join(''):'<p class="note">시트에 아직 재료가 없어요.</p>'}</div></div>`;
+  <div class="db">${c.star?`<div><h3>${l?`마지막 기원: ${ago(l.v)?ago(l.v)+'버전 이전':'이번 버전'}`:'기원 기록 없음'}</h3>${l?`<p class="note" style="margin-bottom:10px">지금까지 총 ${c.runs.length}회. 버전을 누르면 그 버전의 기원 기록으로 이동</p><ul class="hist">${[...c.runs].reverse().map(r=>`<li><button data-go="${r.v}" data-n="${n}" aria-label="${r.v} ${r.half} 기원 기록 보기">${r.v} ${r.half}${r.pack?' '+pk(r.v):''}</button></li>`).join('')}</ul>`:'<p class="note">시트의 기원 기록에 나온 적이 없는 캐릭터예요.</p>'}</div>`:''}
+  <div><h3>주간 보스 재료</h3>${c.mats.length?'<p class="note" style="margin-bottom:10px">보스를 누르면 주보 재료로 이동</p>'+c.mats.map(([i,j])=>`<button class="go" data-boss="${i+1}" data-n="${n}" aria-label="${BOSS_NAMES[i]} 주보 재료 보기"><span>${art(i)}</span>${mat(i,j)}<b>${BOSS_NAMES[i]}</b></button>`).join(''):'<p class="note">시트에 아직 재료가 없어요.</p>'}</div></div>`;
   if(!$('dlg').open)$('dlg').showModal();
 }
 // 첫 화면 순위의 숫자를 누르면: 그 묶음 기원에 나온 캐릭터를 모두 보여 주고, 그 버전으로 가는 버튼을 둔다
