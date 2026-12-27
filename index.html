@@ -96,16 +96,13 @@ main{padding-block:34px 72px}
 /* 주보 재료 */
 .one-find{display:block;max-width:560px;margin-block:18px 10px;font-size:15px}.one-find input{display:block;width:100%;height:48px;line-height:46px;margin-top:6px;padding:0 14px;border:1px solid var(--soft);border-radius:12px;background:var(--bg)}
 .jump{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:10px 8px;margin-bottom:28px}.jump button{border:0;padding:0;background:none;font-size:13px;line-height:1.25;text-align:center}.jump button:hover span{filter:brightness(1.1)}.jump span{display:block;border-radius:10px;overflow:hidden;margin-bottom:5px}.jump .art{padding:3px}
-.boss{display:grid;grid-template-columns:minmax(0,158px) minmax(0,1fr);border-radius:14px;overflow:hidden;background:var(--panel)}
+.boss{display:grid;border-radius:14px;overflow:hidden;background:var(--panel)}
 #blist{display:grid;gap:18px}
 .art{display:grid;place-items:center;align-content:center;padding:10px}
 .art i{display:block;width:100%;max-width:240px;aspect-ratio:1;background:url(bosses.webp) 0 0/500% auto no-repeat}
-.who{display:flex;flex-direction:column}.who .art{flex:1}.who h3{display:grid;place-items:center;text-align:center;font-size:18px;line-height:1.3;padding:12px 4px;min-height:70px;text-wrap:balance}
-.mat{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;padding:12px 16px 9px;align-items:start}/* 이름 글자 아래에는 줄 간격이 더 있어 아래를 3px 줄여야 위아래가 같아 보인다 */
-.mat .mi{width:var(--mi)}
-.mat .tiles{grid-template-columns:repeat(auto-fill,64px);gap:8px 7px}
+.who{display:flex;flex-direction:column}.who .art{flex:1}.who h3{display:grid;place-items:center;text-align:center;font-size:17px;line-height:1.25;letter-spacing:-.03em;padding:2px 4px;height:52px;text-wrap:balance}
 .mat+.mat{border-top:1px solid var(--line)}
-.mat .me>span,.log .me>span{outline:3px solid var(--hit);outline-offset:2px}.boss.part .mat{align-content:center}
+.mat .me>span,.log .me>span{outline:3px solid var(--hit);outline-offset:2px}
 .mi{display:block;width:60px;aspect-ratio:1;border-radius:8px;background:url(mats.webp) 0 0/900% auto no-repeat #c79d62}
 .boss.on{outline:3px solid var(--gold);outline-offset:3px}
 
@@ -162,8 +159,8 @@ main{padding-block:28px 56px}
 .v{display:flex;align-items:baseline;gap:12px}.v .gap,.v .nat{order:0}.v .note br{display:none}.v .nat{margin-left:auto;align-self:center}.v .nat .logo{width:32px;height:32px;padding:3px}
 .lab{display:block}.one .lab{display:none}.none{display:none}
 .tiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 7px}
-.boss{grid-template-columns:minmax(0,1fr)}.who{flex-direction:row}.who .art{flex:0 0 132px;padding:6px}.who h3{flex:1;justify-items:start;text-align:left;font-size:20px;padding:12px 16px}
-.mat{grid-template-columns:52px minmax(0,1fr);padding:12px 12px 9px;gap:12px}.mat .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.mi{width:52px}
+.who{flex-direction:row}.who .art{flex:0 0 132px;padding:6px}.who h3{flex:1;justify-items:start;text-align:left;font-size:20px;padding:12px 16px;height:auto}
+.mi{width:52px}
 .eras{gap:2px;margin-inline:-6px}.eras button{padding:8px 0 10px;gap:6px}.eras button[aria-pressed=true]::after{inset-inline:4px}.eras .logo{width:38px;height:38px;padding:4px}.eras .logo+.logo{margin-left:-27px}.eras strong{font-size:17px}.eras small{display:none}
 .band{padding-left:17px}.log{grid-template-columns:minmax(0,1fr);gap:10px}.log>div:first-child{display:flex;align-items:baseline;gap:10px}
 .half,.half .pack{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 6px;align-items:start}.half>.tiles{display:contents}.half>.note{grid-column:span 3;align-self:center;text-align:center}
@@ -181,7 +178,6 @@ main{padding-block:28px 60px}h2{font-size:clamp(26px,3vw,34px)}.row{padding-bloc
 @media(min-width:1160px){.row:not(.one){grid-template-columns:150px 312px 232px minmax(0,1fr)}}
 @media(min-width:601px) and (max-width:1100px){
 .jump{grid-template-columns:repeat(8,minmax(0,1fr));max-width:none}
-.boss{grid-template-columns:150px minmax(0,1fr)}.who h3{font-size:17px}
 .eras .logo{width:42px;height:42px;padding:5px}}
 @media(min-width:601px) and (max-width:1000px){
 .hero{padding-block:22px 26px;gap:18px}
@@ -195,13 +191,22 @@ body,.gap small{font-weight:600}main{will-change:transform}
 .note,.v .note,.log .note,.lab,.eras small{font-size:15px}}
 @media(max-width:480px){.one-find input{padding-inline:12px 8px}.one-find input::placeholder{font-size:13px}.chips button{padding:0 11px;font-size:15px}.chips button[aria-pressed=true]::after{inset-inline:9px}.save{padding:0 16px}.bar{gap:10px 18px}.dh{grid-template-columns:104px minmax(0,1fr) 44px;gap:12px;padding-inline:16px 14px}.dh p{font-size:15px;white-space:nowrap}.go{gap:10px}}
 @media(max-width:380px){.top h1{font-size:18px}.top{column-gap:10px}.find{max-width:150px}.find input{font-size:14px;padding-left:34px;background-position:11px 50%}.chips button{padding:0 9px}.wait{grid-template-columns:152px minmax(0,1fr)}.wait .top1{height:152px}.wait>div button{height:35px;gap:5px;padding-right:7px}.wait>div .ic{width:35px}}
-/* 칸 나누기: 주보 재료의 보스·재료·캐릭터.
-   재료 그림 크기(--mi)는 캐릭터 그림에 이름 한 줄을 더한 높이라서, 윗선이 캐릭터와 같으면서 칸 가운데에 온다 */
-.boss{--cut:color-mix(in srgb,var(--line) 80%,var(--ink));--mi:87.75px;container-type:inline-size;border:1px solid var(--cut)}.who{border-right:1px solid var(--cut)}.who h3{border-top:1px solid var(--cut)}
-.mat{position:relative;grid-template-columns:var(--mi) minmax(0,1fr);padding-left:10px;column-gap:20px}.mat+.mat{border-color:var(--cut)}.mat::before{content:'';position:absolute;inset:0 auto 0 calc(20px + var(--mi));width:1px;background:var(--cut)}
+/* 주보 재료: 시트처럼 보스·재료·캐릭터 칸이 빈틈없이 맞물린다.
+   --n은 한 줄의 칸 수(재료 한 칸 + 가장 많은 재료의 캐릭터 다섯), --cell은 그 한 칸의 너비 */
+.boss{--cut:color-mix(in srgb,var(--line) 80%,var(--ink));--who:140px;--n:6;--cell:calc((100cqw - var(--who))/var(--n));container-type:inline-size;grid-template-columns:var(--who) minmax(0,1fr);border:1px solid var(--cut)}
+.who{border-right:1px solid var(--cut)}.who h3{border-top:1px solid var(--cut)}.who .art{padding:8px}
+.boss>div:last-child{display:grid}
+@media(min-width:601px){.boss.part>div:last-child{align-content:start}.part .mat:last-child{border-bottom:1px solid var(--cut)}.boss.part .art{padding:4px 12px}}/* 검색 결과: 재료가 한두 줄이어도 칸이 늘어나지 않게 */
+.mat{display:grid;grid-template-columns:var(--cell) minmax(0,1fr);background:linear-gradient(#c79d62,#c79d62) 0 0/var(--cell) 100% no-repeat}.mat+.mat{border-color:var(--cut)}
+.mat .mi{width:100%;border-radius:0;align-self:center}.mat .note{align-self:center;padding:0 14px}
+.mat .tiles{grid-template-columns:repeat(calc(var(--n) - 1),minmax(0,1fr));gap:0;align-items:stretch}
+.mat .t{display:grid;grid-template-rows:auto 1fr;align-items:center;padding-bottom:2px;font-size:min(15px,calc(var(--cell)*.21));letter-spacing:-.05em;line-height:1.2;text-wrap:balance}
+.mat .t>span{border-radius:0;margin:0}.mat .t+.t{box-shadow:-1px 0 var(--cut)}.mat .me>span{outline-offset:-3px}
 @media(max-width:600px){
-.boss{--mi:calc((100cqw - 72px)/5 + 21.25px)}.who{border-right:0;border-bottom:1px solid var(--cut)}.who h3{border-top:0;border-left:1px solid var(--cut)}.mat{padding:12px 10px 9px 6px;column-gap:14px}.mat::before{left:calc(12px + var(--mi))}
+.boss{--who:0px;grid-template-columns:minmax(0,1fr)}.who{border-right:0;border-bottom:1px solid var(--cut)}.who h3{border-top:0;border-left:1px solid var(--cut)}.who .art{padding:6px}
 .sx{padding:12px 6px;gap:8px}.ring{width:100%;max-width:104px}.ring b{font-size:17px}.sx p{column-gap:7px;font-size:14px}.sx em::before{width:7px;height:7px;margin-right:3px}}
+/* 폭이 아주 좁은 휴대폰은 한 칸이 너무 작아져서 캐릭터를 네 명씩 놓는다 */
+@media(max-width:380px){.boss{--n:5}}
 </style>
 </head>
 <body>
