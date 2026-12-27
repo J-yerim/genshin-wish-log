@@ -111,10 +111,10 @@ main{padding-block:34px 72px}
 .boss.on{outline:3px solid var(--gold);outline-offset:3px}
 
 /* 성비: 고리 세 칸. --w는 여캐의 비율(%) */
-.stats{--m:light-dark(#4c7be6,#6f97f5);--f:light-dark(#ee6f68,#f58a80);display:flex;max-width:660px;margin-block:20px 30px;border:1px solid var(--line);border-radius:14px}
-.sx{flex:1;display:grid;justify-items:center;gap:10px;padding:18px 12px 16px;line-height:1.2}.sx+.sx{border-left:1px solid var(--line)}
-.ring{width:138px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,var(--bg) 77%,#0000 calc(77% + 1px)),conic-gradient(var(--bg) 0 .8%,var(--f) .8% calc(var(--w)*1% - .8%),var(--bg) 0 calc(var(--w)*1%),var(--m) 0)}
-.ring b{font:700 23px/1 Hahmlet,serif}
+.stats{--m:light-dark(#4c7be6,#6f97f5);--f:light-dark(#ee6f68,#f58a80);display:flex;max-width:574px;margin-block:20px 30px;border:1px solid var(--line);border-radius:14px}
+.sx{flex:1;display:grid;justify-items:center;gap:9px;padding:16px 10px 14px;font-size:15px;line-height:1.2}.sx+.sx{border-left:1px solid var(--line)}
+.ring{width:120px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,var(--bg) 77%,#0000 calc(77% + 1px)),conic-gradient(var(--bg) 0 .8%,var(--f) .8% calc(var(--w)*1% - .8%),var(--bg) 0 calc(var(--w)*1%),var(--m) 0)}
+.ring b{font:700 20px/1 Hahmlet,serif}
 .sx p{display:flex;flex-wrap:wrap;justify-content:center;gap:1px 12px}.sx em{font-style:normal}.sx em::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:var(--m)}.sx em+em::before{background:var(--f)}
 
 /* 기원 기록: 나라 로고로 버전대를 고른다 */
@@ -212,7 +212,7 @@ body,.gap small{font-weight:600}main{will-change:transform}
 .mat .t{font-size:min(15px,calc(var(--tw)*.24));letter-spacing:-.05em;line-height:1.16;text-wrap:balance;width:auto;margin-inline:-3px}.mat .t>span{margin:0 3px 4px}/* 다섯 글자 이름이 그림보다 조금 넓어서 좌우로 3px씩 더 쓴다 */
 @media(max-width:600px){
 .boss{--who:0px;--pad:10px;--gap:5px;grid-template-columns:minmax(0,1fr)}.who{border-right:0;border-bottom:1px solid var(--cut)}.who h3{border-top:0;border-left:1px solid var(--cut);padding-left:24px}.who .art{padding:6px}
-.sx{padding:12px 6px;gap:8px}.ring{width:100%;max-width:104px}.ring b{font-size:17px}.sx p{column-gap:7px;font-size:14px}.sx em::before{width:7px;height:7px;margin-right:3px}}
+.sx{padding:12px 6px;gap:8px;font-size:16px}.ring{width:100%;max-width:104px}.ring b{font-size:17px}.sx p{column-gap:7px;font-size:14px}.sx em::before{width:7px;height:7px;margin-right:3px}}
 /* 카드가 좁아 그림과 이름이 너무 작아지는 폭에서는 캐릭터를 네 명씩 놓는다 */
 @media(max-width:380px),(min-width:1100px) and (max-width:1219px){.boss{--c:4}}
 /* 첫 화면 순위에서 같은 묶음을 모은 줄: 얼굴은 자리에 맞춰 양옆을 잘라 나란히 놓고, 좁은 폭에서는 네 명까지만 보인다 */
