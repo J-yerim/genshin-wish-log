@@ -103,7 +103,9 @@ main{padding-block:34px 72px}
 .who{display:flex;flex-direction:column}.who .art{flex:1}.who h3{display:grid;place-items:center;text-align:center;font-size:17px;line-height:1.25;letter-spacing:-.03em;padding:2px 4px;height:52px;text-wrap:balance}
 .mat+.mat{border-top:1px solid var(--line)}
 .mat .me>span,.log .me>span{outline:3px solid var(--hit);outline-offset:2px}
-.mi{display:block;width:60px;aspect-ratio:1;border-radius:8px;background:url(mats.webp) 0 0/900% auto no-repeat #c79d62}
+/* 재료 칸: 게임 아이템 칸처럼 금색 바탕에 흰 삼각형 매듭 무늬를 은은하게 */
+.mi{display:grid;align-items:center;width:60px;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#c79d62;position:relative}.mi::before{content:"";position:absolute;inset:0;background:url(pattern.webp) 50%/contain no-repeat;opacity:.3}
+.mi i{position:relative;width:88%;margin:auto;aspect-ratio:1;background:url(mats.webp) 0 0/900% auto no-repeat}
 .boss.on{outline:3px solid var(--gold);outline-offset:3px}
 
 /* 성비: 고리 세 칸. --w는 여캐의 비율(%) */
@@ -191,22 +193,21 @@ body,.gap small{font-weight:600}main{will-change:transform}
 .note,.v .note,.log .note,.lab,.eras small{font-size:15px}}
 @media(max-width:480px){.one-find input{padding-inline:12px 8px}.one-find input::placeholder{font-size:13px}.chips button{padding:0 11px;font-size:15px}.chips button[aria-pressed=true]::after{inset-inline:9px}.save{padding:0 16px}.bar{gap:10px 18px}.dh{grid-template-columns:104px minmax(0,1fr) 44px;gap:12px;padding-inline:16px 14px}.dh p{font-size:15px;white-space:nowrap}.go{gap:10px}}
 @media(max-width:380px){.top h1{font-size:18px}.top{column-gap:10px}.find{max-width:150px}.find input{font-size:14px;padding-left:34px;background-position:11px 50%}.chips button{padding:0 9px}.wait{grid-template-columns:152px minmax(0,1fr)}.wait .top1{height:152px}.wait>div button{height:35px;gap:5px;padding-right:7px}.wait>div .ic{width:35px}}
-/* 주보 재료: 시트처럼 보스·재료·캐릭터 칸이 빈틈없이 맞물린다.
-   --n은 한 줄의 칸 수(재료 한 칸 + 가장 많은 재료의 캐릭터 다섯), --cell은 그 한 칸의 너비 */
-.boss{--cut:color-mix(in srgb,var(--line) 80%,var(--ink));--who:150px;--n:6;--cell:calc((100cqw - var(--who))/var(--n));container-type:inline-size;grid-template-columns:var(--who) minmax(0,1fr);border:1px solid var(--cut)}
+/* 주보 재료: 재료 칸은 바탕이 꽉 차고, 캐릭터 그림은 둘레에 --pad, 서로 --gap만큼 띄운다.
+   --c는 한 줄에 놓는 캐릭터 수(가장 많은 재료가 다섯), --mw는 재료 칸 너비, --tw는 캐릭터 그림 너비 */
+.boss{--cut:color-mix(in srgb,var(--line) 80%,var(--ink));--who:150px;--c:5;--pad:14px;--gap:7px;--mw:calc((100cqw - var(--who))*.18);--tw:calc((100cqw - var(--who) - var(--mw) - var(--pad)*2 - var(--gap)*(var(--c) - 1))/var(--c));container-type:inline-size;grid-template-columns:var(--who) minmax(0,1fr);border:1px solid var(--cut)}
 .who{border-right:1px solid var(--cut)}.who h3{border-top:1px solid var(--cut);box-shadow:inset -10px 0 var(--land);padding-right:14px}/* 이름칸 오른쪽은 나라 색 */.who .art{padding:8px}
 .boss>div:last-child{display:grid}
 @media(min-width:601px){.boss.part>div:last-child{align-content:start}.part .mat:last-child{border-bottom:1px solid var(--cut)}.boss.part .art{padding:4px 12px}}/* 검색 결과: 재료가 한두 줄이어도 칸이 늘어나지 않게 */
-.mat{display:grid;grid-template-columns:var(--cell) minmax(0,1fr);background:linear-gradient(#c79d62,#c79d62) 0 0/var(--cell) 100% no-repeat}.mat+.mat{border-color:var(--cut)}
-.mat .mi{width:100%;border-radius:0;align-self:center}.mat .note{align-self:center;padding:0 14px}
-.mat .tiles{grid-template-columns:repeat(calc(var(--n) - 1),minmax(0,1fr));gap:0;align-items:stretch}
-.mat .t{display:grid;grid-template-rows:auto 1fr;align-items:center;padding-bottom:2px;font-size:min(15px,calc(var(--cell)*.21));letter-spacing:-.05em;line-height:1.2;text-wrap:balance}
-.mat .t>span{border-radius:0;margin:0}.mat .t+.t{box-shadow:-1px 0 var(--cut)}.mat .me>span{outline-offset:-3px}
+.mat{display:grid;grid-template-columns:var(--mw) minmax(0,1fr)}.mat+.mat{border-color:var(--cut)}
+.mat .mi{width:auto;aspect-ratio:auto;border-radius:0}.mat .note{align-self:center;padding:14px}
+.mat .tiles{grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:8px var(--gap);padding:var(--pad) var(--pad) 6px}
+.mat .t{font-size:min(15px,calc(var(--tw)*.24));letter-spacing:-.05em;line-height:1.2;text-wrap:balance;width:auto;margin-inline:-3px}.mat .t>span{margin:0 3px 4px}/* 다섯 글자 이름이 그림보다 조금 넓어서 좌우로 3px씩 더 쓴다 */
 @media(max-width:600px){
-.boss{--who:0px;grid-template-columns:minmax(0,1fr)}.who{border-right:0;border-bottom:1px solid var(--cut)}.who h3{border-top:0;border-left:1px solid var(--cut)}.who .art{padding:6px}
+.boss{--who:0px;--pad:10px;--gap:5px;grid-template-columns:minmax(0,1fr)}.who{border-right:0;border-bottom:1px solid var(--cut)}.who h3{border-top:0;border-left:1px solid var(--cut)}.who .art{padding:6px}
 .sx{padding:12px 6px;gap:8px}.ring{width:100%;max-width:104px}.ring b{font-size:17px}.sx p{column-gap:7px;font-size:14px}.sx em::before{width:7px;height:7px;margin-right:3px}}
-/* 폭이 아주 좁은 휴대폰은 한 칸이 너무 작아져서 캐릭터를 네 명씩 놓는다 */
-@media(max-width:380px){.boss{--n:5}}
+/* 카드가 좁아 그림과 이름이 너무 작아지는 폭에서는 캐릭터를 네 명씩 놓는다 */
+@media(max-width:380px),(min-width:1100px) and (max-width:1219px){.boss{--c:4}}
 </style>
 </head>
 <body>
@@ -269,7 +270,7 @@ const tiles=a=>`<div class="tiles">${a.map(n=>tile(n)).join('')}</div>`;
 const nth=(n,v,half)=>info(n).runs.findIndex(r=>r.v===v&&r.half===half)+1;
 const logTiles=(a,v,half)=>`<div class="tiles">${a.map(n=>{const k=nth(n,v,half);
   return `<button class="t" data-c="${n}"><span style="${bg(n)}">${icon(n)}${k===1?'<svg class="new" viewBox="0 0 92 44" role="img" aria-label="첫 기원"><use href="#new"/></svg>':''}<em role="img" aria-label="${k}번째 기원">${digits(k)}</em></span>${n}</button>`}).join('')}</div>`;
-const mat=(i,j)=>`<i class="mi" style="${pos(i*3+j,9,Math.ceil(BOSSES.length/3))}" role="img" aria-label="${BOSS_NAMES[i]} 재료 ${j+1}"></i>`;
+const mat=(i,j)=>`<i class="mi" role="img" aria-label="${BOSS_NAMES[i]} 재료 ${j+1}"><i style="${pos(i*3+j,9,Math.ceil(BOSSES.length/3))}"></i></i>`;
 const art=(i,plain)=>`<div class="art"><i style="${pos(i,5,Math.ceil(BOSSES.length/5))}" ${plain?'aria-hidden="true"':`role="img" aria-label="${BOSS_NAMES[i]}"`}></i></div>`;
 const chips=(key,opts)=>`<div class="chips">${opts.map(([v,t])=>`<button data-k="${key}" data-v="${v}" aria-pressed="${S[key]===v}">${t}</button>`).join('')}</div>`;
 const S={kind:'five',order:'old',star:'all',sex:'all',major:VERS[now][0],find:'',ratio:false};
