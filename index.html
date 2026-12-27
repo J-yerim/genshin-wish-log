@@ -27,7 +27,7 @@ header{position:sticky;top:0;z-index:5;background:var(--sky);color:#fff}
 .top h1{font-size:21px;flex:none}
 nav{display:flex;align-self:stretch;margin-right:auto}
 nav a{display:grid;place-items:center;flex:none;color:#c5dde4;text-decoration:none;padding:3px 15px 0;border-bottom:3px solid transparent}
-nav a:hover{color:#fff}nav a[aria-current]{color:#fff;border-color:var(--gold)}
+nav a:hover{color:#fff}nav a[aria-current]{color:#fff;border-bottom-color:var(--gold)}
 .find{position:relative;flex:0 1 250px}
 .find input{display:block;width:100%;height:44px;line-height:44px;border:0;border-radius:12px;padding:0 16px;background:#fff;color:#0f2a35}
 #hits{position:absolute;z-index:9;top:50px;right:0;width:100%;min-width:260px;max-height:360px;overflow:auto;background:var(--bg);color:var(--ink);border-radius:12px;box-shadow:0 10px 30px #0005;padding:6px}
@@ -104,22 +104,12 @@ main{padding-block:34px 72px}
 .mi{display:block;width:60px;aspect-ratio:1;border-radius:8px;background:url(mats.webp) 0 0/900% auto no-repeat #c79d62}
 .boss.on{outline:3px solid var(--gold);outline-offset:3px}
 
-/* 성비: 가운데 선을 두고 왼쪽에 남캐, 오른쪽에 여캐를 한 명씩 세운다. 얼굴 크기가 모두 같아서 넓이가 곧 인원이다.
-   --n은 한 칸에 세로로 쌓는 수, --l과 --r은 그때 왼쪽과 오른쪽에 필요한 칸 수 */
-.stats{--n:3;--l:var(--l3);--r:var(--r3);margin-block:18px 30px}
-.sx{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:start}
-.sx b{display:block;font:700 26px/1.1 Hahmlet,serif}.sx>div:first-child span{font-size:15px;color:var(--soft)}
-.duo{position:relative;display:grid;--mid:22px;--w:calc((100% - var(--mid))*var(--l)/(var(--l) + var(--r)));grid-template-columns:var(--w) minmax(0,1fr);column-gap:var(--mid);padding-bottom:20px}
-.duo::before{content:'';position:absolute;inset:0 auto 0 calc(var(--w) + var(--mid)/2 - 1px);width:2px;background:var(--line)}
-.duo p{line-height:1.2;padding-bottom:7px;white-space:nowrap}.duo p:first-child{text-align:right}
-.sum .duo{align-items:baseline}.sum .duo p{font-size:20px}.duo strong{margin-left:6px}.sum p strong{font:700 40px/1 Hahmlet,serif;margin-left:8px}.sx:not(.sum)>div:first-child{padding-top:24px}.sx:last-child .duo{padding-bottom:0}
-.mob{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--n),auto);align-content:start}
-.mob.m{direction:rtl;grid-template-columns:repeat(var(--l),minmax(0,1fr))}.mob.f{grid-template-columns:repeat(var(--r),minmax(0,1fr))}
-.mob button{position:relative;display:block;border:0;padding:1.5px;background:none}
-.mob span{display:block;border-radius:5px;overflow:hidden}.mob .no{font-size:15px;line-height:1;display:grid}
-@media(hover:hover){.mob button:hover{z-index:2}.mob button:hover span{scale:1.35;box-shadow:0 2px 8px #0006}
-.mob button:hover::after{content:attr(aria-label);position:absolute;left:50%;bottom:calc(100% + 9px);translate:-50%;direction:ltr;padding:3px 9px;border-radius:7px;background:var(--ink);color:var(--bg);font-size:14px;white-space:nowrap;pointer-events:none}}
-@media(prefers-reduced-motion:no-preference){.stats.open .mob{animation:gather .5s cubic-bezier(.2,.7,.3,1)}@keyframes gather{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}.stats.open .mob.f{animation-name:gather-f}@keyframes gather-f{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}}
+/* 성비: 고리 세 칸. --w는 여캐의 비율(%) */
+.stats{--m:light-dark(#4c7be6,#6f97f5);--f:light-dark(#ee6f68,#f58a80);display:flex;max-width:660px;margin-block:20px 30px;border:1px solid var(--line);border-radius:14px}
+.sx{flex:1;display:grid;justify-items:center;gap:10px;padding:18px 12px 16px;line-height:1.2}.sx+.sx{border-left:1px solid var(--line)}
+.ring{width:138px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,var(--bg) 77%,#0000 calc(77% + 1px)),conic-gradient(var(--bg) 0 .8%,var(--f) .8% calc(var(--w)*1% - .8%),var(--bg) 0 calc(var(--w)*1%),var(--m) 0)}
+.ring b{font:700 23px/1 Hahmlet,serif}
+.sx p{display:flex;flex-wrap:wrap;justify-content:center;gap:1px 12px}.sx em{font-style:normal}.sx em::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:var(--m)}.sx em+em::before{background:var(--f)}
 
 /* 기원 기록: 나라 로고로 버전대를 고른다 */
 .eras{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-block:20px 16px}
@@ -170,8 +160,6 @@ main{padding-block:28px 56px}
 .tiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 7px}
 .boss{grid-template-columns:minmax(0,1fr)}.who{flex-direction:row}.who .art{flex:0 0 132px;padding:6px}.who h3{flex:1;justify-items:start;text-align:left;font-size:20px;padding:12px 16px}
 .mat{grid-template-columns:52px minmax(0,1fr);padding:12px;gap:12px}.mat .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.mi{width:52px}
-.stats{--n:5;--l:var(--l5);--r:var(--r5)}/* 비율은 여캐 수와 같은 줄 오른쪽 끝에 */.sx{position:relative;grid-template-columns:minmax(0,1fr)}.sx>div:first-child{position:absolute;right:0;top:-3px;padding:0!important;display:flex;flex-direction:row-reverse;align-items:baseline;gap:7px;line-height:1.2}.sx>div:first-child span{font-size:14px}.sx b{font-size:20px}.sum>div:first-child{top:9px!important}.sum p strong{font-size:34px}
-.duo{--mid:16px;padding-bottom:16px}.mob button{padding:1px}.mob span{border-radius:4px}.mob .no{font-size:11px}
 .eras{gap:2px;margin-inline:-6px}.eras button{padding:8px 0;gap:6px;border-radius:11px}.eras .logo{width:38px;height:38px;padding:4px}.eras .logo+.logo{margin-left:-27px}.eras strong{font-size:17px}.eras small{display:none}
 .band{padding-left:17px}.log{grid-template-columns:minmax(0,1fr);gap:10px}.log>div:first-child{display:flex;align-items:baseline;gap:10px}
 .half,.half .pack{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 6px;align-items:start}.half>.tiles{display:contents}.half>.note{grid-column:span 3;align-self:center;text-align:center}
@@ -189,7 +177,6 @@ main{padding-block:28px 60px}h2{font-size:clamp(26px,3vw,34px)}.row{padding-bloc
 .boss{grid-template-columns:150px minmax(0,1fr)}.who h3{font-size:17px}
 .eras .logo{width:42px;height:42px;padding:5px}}
 @media(min-width:601px) and (max-width:1000px){
-.stats{--n:4;--l:var(--l4);--r:var(--r4)}.sx{grid-template-columns:128px minmax(0,1fr)}
 .hero{padding-block:22px 26px;gap:18px}
 .wait{grid-template-columns:184px minmax(0,1fr)}.wait .top1{height:184px}.wait>div{gap:6px}.wait>div button{height:41.5px;font-size:15px}.wait>div .ic{width:41.5px}.wait>div strong{font-size:21px}.wait>div span:not(.ic){display:flex;align-items:center;gap:8px}.wait>div .pk{margin:0}.top1>span:last-child{font-size:18px;padding:34px 12px 9px}.top1 strong{font-size:34px!important}
 .row,.row.one{grid-template-columns:128px minmax(0,1fr)}.row.hd{display:none}.row:not(.one){gap:0 16px}.row:not(.one)>:not(.v,.none)~:not(.v,.none){margin-top:12px}.row:not(.one)>:not(.v){grid-column:2}.row:not(.one)>.v{grid-row:1/span 3}.none{display:none}.row:not(.one) .lab{display:block}}
@@ -200,7 +187,15 @@ body,.gap small{font-weight:600}main{will-change:transform}
 .t,.jump button{font-size:15px;letter-spacing:-.035em}.jump button{font-size:clamp(14px,1.17vw,15px)}
 .note,.v .note,.log .note,.lab,.eras small{font-size:15px}}
 @media(max-width:480px){.one-find input{padding-inline:12px 8px}.one-find input::placeholder{font-size:13px}.chips button{padding:0 11px;font-size:15px}.save{padding:0 14px;font-size:15px}.bar{gap:10px 8px}.dh{grid-template-columns:104px minmax(0,1fr) 44px;gap:12px;padding-inline:16px 14px}.dh p{font-size:15px;white-space:nowrap}.go{gap:10px}}
-@media(max-width:380px){.sx b{font-size:18px}.sx>div:first-child{gap:5px}.sx>div:first-child span{font-size:13px}.sum p strong{font-size:28px;margin-left:5px}.sum>div:first-child{top:6px!important}.top h1{font-size:17px}.top{column-gap:10px}.chips button{padding:0 9px}.wait{grid-template-columns:152px minmax(0,1fr)}.wait .top1{height:152px}.wait>div button{height:35px;gap:5px;padding-right:7px}.wait>div .ic{width:35px}}
+@media(max-width:380px){.top h1{font-size:17px}.top{column-gap:10px}.chips button{padding:0 9px}.wait{grid-template-columns:152px minmax(0,1fr)}.wait .top1{height:152px}.wait>div button{height:35px;gap:5px;padding-right:7px}.wait>div .ic{width:35px}}
+/* 칸 나누기: 메뉴 네 칸, 주보 재료의 보스·재료·캐릭터 */
+nav a{border-left:1px solid #ffffff38}nav a:last-child{box-shadow:1px 0 #ffffff38}nav a[aria-current]{background:#ffffff26}nav a:not([aria-current]):hover{background:#ffffff14}
+.boss{--cut:color-mix(in srgb,var(--line) 80%,var(--ink));--mi:60px;border:1px solid var(--cut)}.who{border-right:1px solid var(--cut)}.who h3{border-top:1px solid var(--cut)}
+.mat{position:relative;padding-left:14px;column-gap:28px}.mat+.mat{border-color:var(--cut)}.mat::before{content:'';position:absolute;inset:0 auto 0 calc(28px + var(--mi));width:1px;background:var(--cut)}
+@media(max-width:860px){nav{border-top:1px solid #ffffff38;margin:0 calc(-1*max(16px,3vw))}nav a{flex:1 1 0}nav a:first-child{border-left:0}nav a:last-child{box-shadow:none}}
+@media(max-width:600px){
+.boss{--mi:52px}.who{border-right:0;border-bottom:1px solid var(--cut)}.who h3{border-top:0;border-left:1px solid var(--cut)}.mat{padding-left:10px;column-gap:20px}.mat::before{left:calc(20px + var(--mi))}
+.sx{padding:12px 6px;gap:8px}.ring{width:100%;max-width:104px}.ring b{font-size:17px}.sx p{column-gap:7px;font-size:14px}.sx em::before{width:7px;height:7px;margin-right:3px}}
 </style>
 </head>
 <body>
@@ -319,16 +314,11 @@ function rerunList(){
   return {ks,vs,cell,br};
 }
 const marked=(c,k)=>k[0]==='five'&&last(c).pack;
-// 성비 그래프. 칸 수는 가장 많은 등급에 맞춰서, 두 등급의 가운데 선과 얼굴 크기가 같다
+// 성비 고리 세 개: 전체, 5성, 4성
 function sexRatio(){
-  const of=(x,s)=>ROSTER.filter(r=>r[2]===x&&(!s||r[1]===s)).map(r=>r[0]);
-  const cols=(x,n)=>Math.ceil(Math.max(...[5,4].map(s=>of(x,s).length))/n);
-  const row=(t,s)=>{
-    const m=of('남',s), f=of('여',s);
-    const mob=(a,x,c)=>`<div class="mob ${c}" role="group" aria-label="${t} ${x} ${a.length}명">${a.map(n=>`<button tabindex="-1" data-c="${n}" aria-label="${n}"><span style="${bg(n)}">${icon(n)}</span></button>`).join('')}</div>`;
-    return `<div class="sx${s?'':' sum'}"><div><b>1 : ${(f.length/m.length).toFixed(2)}</b><span>${t} 성비</span></div><div class="duo"><p>남<strong>${m.length}</strong></p><p>여<strong>${f.length}</strong></p>${s?mob(m,'남','m')+mob(f,'여','f'):''}</div></div>`;
-  };
-  return `<div class="stats" id="stats" style="${[3,4,5].map(n=>`--l${n}:${cols('남',n)};--r${n}:${cols('여',n)}`).join(';')}"${S.ratio?'':' hidden'}>${row('전체',0)}${row('5성',5)}${row('4성',4)}</div>`;
+  const n=(x,s)=>ROSTER.filter(r=>r[2]===x&&(!s||r[1]===s)).length;
+  const d=[['전체',0],['5성',5],['4성',4]].map(([t,s])=>{const m=n('남',s),f=n('여',s);return {t,m,f,r:(f/m).toFixed(2)}});
+  return `<div class="stats" id="stats"${S.ratio?'':' hidden'}>${d.map(x=>`<div class="sx"><div class="ring" style="--w:${x.f/(x.m+x.f)*100}"><b>1 : ${x.r}</b></div><strong>${x.t}</strong><p><em>남 ${x.m}</em><em>여 ${x.f}</em></p></div>`).join('')}</div>`;
 }
 const views={
 rerun(){
@@ -589,7 +579,7 @@ function search(){
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');
   if(b?.id==='shot')savePhoto(b);
-  if(b?.id==='ratio'){S.ratio=!S.ratio;b.setAttribute('aria-expanded',S.ratio);$('stats').hidden=!S.ratio;$('stats').classList.add('open')}
+  if(b?.id==='ratio'){S.ratio=!S.ratio;b.setAttribute('aria-expanded',S.ratio);$('stats').hidden=!S.ratio}
   if(b?.dataset.go||b?.dataset.boss){
     from=b.dataset.n;$('dlg').close();
     const h=b.dataset.boss?'#boss-'+b.dataset.boss:'#log-'+b.dataset.go.replace('.','-');
