@@ -325,7 +325,7 @@ boss(){
 roster(){
   const cnt=(s,x)=>ROSTER.filter(r=>(!s||r[1]===s)&&(!x||r[2]===x)).length;
   const list=ROSTER.filter(r=>(S.star==='all'||r[1]==S.star)&&(S.sex==='all'||r[2]===S.sex));
-  const gens=[...new Set(list.map(r=>r[3]))];
+  const gens=[...new Set(list.map(r=>r[3]))].reverse(); // 최신 버전대부터, 그 안에서는 나온 순서대로
   return `<div class="ttl"><h2>캐릭터 ${ROSTER.length}명</h2><button id="ratio" aria-expanded="${S.ratio}" aria-controls="stats">비율</button></div><div class="stats" id="stats"${S.ratio?'':' hidden'}>${[[0,'전체'],[5,'5성'],[4,'4성']].map(([s,t])=>{const m=cnt(s,'남'),f=cnt(s,'여');
     return `<div>${t} 성비<b>1 : ${(f/m).toFixed(2)}</b><div class="split"><span class="m" style="width:${m/(m+f)*100}%">남 ${m}</span><span class="f" style="width:${f/(m+f)*100}%">여 ${f}</span></div></div>`}).join('')}</div>
   <div class="bar">${chips('star',[['all','전체 등급'],['5','5성'],['4','4성']])}${chips('sex',[['all','전체 성별'],['남','남'],['여','여']])}</div>`+
@@ -529,13 +529,10 @@ async function drawWide(){
   }
   return new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('toBlob')),'image/png'));
 }
-// claude.ai 밖의 일반 웹사이트(Vercel)에서는 브라우저의 내려받기로 저장한다. 카카오톡 같은 앱 속 브라우저는 내려받기가 막혀 있어 아래의 사진 띄우기로 넘긴다
+// claude.ai 밖에서는 브라우저가 직접 내려받는다. 앱 안 브라우저는 내려받기를 못 해서 사진만 띄운다
 function webSaver(){
   if(/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent))return;
-  return{save({filename,data}){
-    const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click();
-    setTimeout(()=>URL.revokeObjectURL(a.href),60000);
-  }};
+  return {save({filename,data}){const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}};
 }
 async function savePhoto(b){
   const label=b.textContent;b.disabled=true;b.textContent='사진 만드는 중';
