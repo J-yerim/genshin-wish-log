@@ -101,7 +101,7 @@ main{padding-block:34px 72px}
 .art{display:grid;place-items:center;align-content:center;padding:10px}
 .art i{display:block;width:100%;max-width:240px;aspect-ratio:1;background:url(bosses.webp) 0 0/500% auto no-repeat}
 .who{display:flex;flex-direction:column}.who .art{flex:1}.who h3{display:grid;place-items:center;text-align:center;font-size:18px;line-height:1.3;padding:12px 10px;min-height:70px;text-wrap:balance}
-.mat{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;padding:14px 16px;align-items:start}
+.mat{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;padding:12px 16px 9px;align-items:start}/* 이름 글자 아래에는 줄 간격이 더 있어 아래를 3px 줄여야 위아래가 같아 보인다 */
 .mat .tiles{grid-template-columns:repeat(auto-fill,64px);gap:8px 7px}
 .mat+.mat{border-top:1px solid var(--line)}
 .mat .me>span,.log .me>span{outline:3px solid var(--hit);outline-offset:2px}.boss.part .mat{align-content:center}
@@ -146,7 +146,7 @@ input::placeholder{line-height:inherit;overflow:visible}
 
 @media(min-width:1100px){
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}
-#blist{grid-template-columns:repeat(2,minmax(0,1fr))}.boss.part{align-self:start}}
+#blist{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
 @media(max-width:1100px){.jump{grid-template-columns:repeat(5,minmax(0,1fr));max-width:560px}.halves{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr)}.meteor{left:38%;top:20px;width:52%;rotate:8deg}}
 @media(max-width:860px){
@@ -162,7 +162,7 @@ main{padding-block:28px 56px}
 .lab{display:block}.one .lab{display:none}.none{display:none}
 .tiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 7px}
 .boss{grid-template-columns:minmax(0,1fr)}.who{flex-direction:row}.who .art{flex:0 0 132px;padding:6px}.who h3{flex:1;justify-items:start;text-align:left;font-size:20px;padding:12px 16px}
-.mat{grid-template-columns:52px minmax(0,1fr);padding:12px;gap:12px}.mat .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.mi{width:52px}
+.mat{grid-template-columns:52px minmax(0,1fr);padding:12px 12px 9px;gap:12px}.mat .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.mi{width:52px}
 .eras{gap:2px;margin-inline:-6px}.eras button{padding:8px 0 10px;gap:6px}.eras button[aria-pressed=true]::after{inset-inline:4px}.eras .logo{width:38px;height:38px;padding:4px}.eras .logo+.logo{margin-left:-27px}.eras strong{font-size:17px}.eras small{display:none}
 .band{padding-left:17px}.log{grid-template-columns:minmax(0,1fr);gap:10px}.log>div:first-child{display:flex;align-items:baseline;gap:10px}
 .half,.half .pack{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 6px;align-items:start}.half>.tiles{display:contents}.half>.note{grid-column:span 3;align-self:center;text-align:center}
