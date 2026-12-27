@@ -214,15 +214,19 @@ body,.gap small{font-weight:600}main{will-change:transform}
 /* 카드가 좁아 그림과 이름이 너무 작아지는 폭에서는 캐릭터를 네 명씩 놓는다 */
 @media(max-width:380px),(min-width:1100px) and (max-width:1219px){.boss{--c:4}}
 /* 첫 화면 순위에서 같은 묶음을 모은 줄: 얼굴은 자리에 맞춰 양옆을 잘라 나란히 놓고, 좁은 폭에서는 네 명까지만 보인다 */
-.wait>div .grp{display:flex;align-items:center;gap:12px;overflow:hidden;border-radius:10px;padding-right:18px;color:#fff;font-size:16px;line-height:1.2;text-shadow:0 1px 3px #0008;background:linear-gradient(90deg,#9a6432,#d39a4c)}
-.grp>div{flex:0 1 auto;min-width:0;display:flex;align-self:stretch}.wait .grp button{flex:0 1 46px;min-width:26px;display:flex;justify-content:center;gap:0;padding:0;border-radius:0;background:none}.grp button+button{box-shadow:-1px 0 #fff5}
+.wait>div .grp{--pr:18px;display:flex;align-items:center;gap:12px;overflow:hidden;border-radius:10px;padding-right:var(--pr);color:#fff;font-size:16px;line-height:1.2;text-shadow:0 1px 3px #0008;background:linear-gradient(90deg,#9a6432,#d39a4c)}
+.grp>div{flex:0 1 auto;min-width:0;display:flex;align-self:stretch}.wait .grp>div button{flex:0 1 46px;min-width:26px;display:flex;justify-content:center;gap:0;padding:0;border-radius:0;background:none}.grp>div button+button{box-shadow:-1px 0 #fff5}
 .grp>span{flex:1 0 5.6em;word-break:keep-all}.wait>div .grp>span{display:block}.wait>div .grp .pk{display:inline-flex;margin:0;vertical-align:-2px}
+.grp{cursor:pointer}.grp:hover{filter:brightness(1.1)}.wait .grp .num{flex:none;align-self:stretch;padding:0 var(--pr) 0 12px;margin:0 calc(0px - var(--pr)) 0 -12px;background:none;border-radius:0 10px 10px 0}
+.pt{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:4px 12px}.pt h2{font-size:26px}.pt p{grid-column:1/-1}.pt button{width:44px;height:44px;border:0;border-radius:50%;background:var(--panel);font-size:24px;line-height:1}
+.pack-box .tiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 8px}.pack-box .save{justify-self:stretch;min-height:48px}
 @media(min-width:601px) and (max-width:1000px){.wait>div .grp{font-size:15px}}
-@media(max-width:700px),(min-width:1001px) and (max-width:1219px){.grp button:nth-child(n+5){display:none}}
-@media(min-width:1001px) and (max-width:1219px){.wait .grp button{flex-basis:34px}.wait>div .grp{gap:9px;padding-right:14px;font-size:15px}}
+@media(max-width:700px),(min-width:1001px) and (max-width:1219px){.grp>div button:nth-child(n+5){display:none}}
+@media(min-width:1001px) and (max-width:1219px){.wait .grp>div button{flex-basis:34px}.wait>div .grp{--pr:14px;gap:9px;font-size:15px}}
 @media(max-width:600px){
 .wait .top1{height:auto}.top1 .ic{position:absolute;inset:0 auto 0 50%;height:100%;translate:-50%}
-.wait>div .grp{flex-wrap:wrap;gap:0 7px;padding:0 9px 5px 0;font-size:13px}.grp>div{order:0;flex:1 1 0}.wait .grp button{flex:1 1 0;min-width:0}.grp>strong{order:1}.grp>span{order:2;flex:1 0 100%;padding:4px 0 0 7px}}
+.wait>div .grp{--pr:9px;flex-wrap:wrap;gap:0 7px;padding:0 var(--pr) 5px 0;font-size:13px}.grp>div{order:0;flex:1 1 0}.wait .grp>div button{flex:1 1 0;min-width:0}.grp>.num{order:1}.grp>span{order:2;flex:1 0 100%;padding:4px 0 0 7px}}
+@media(max-width:380px){.pack-box .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -303,7 +307,7 @@ function hero(){
   const row=r=>{
     const c=r[0], w=`style="width:${g(c)/g(rows[0][0])*100}%"`, p=last(c).pack?pk(last(c).v):'', n=`<strong>${g(c)}</strong>`;
     return r.length<2?`<button data-c="${c.n}" ${w}>${icon(c.n)}<span>${c.n}${p}</span>${n}</button>`
-      :`<div class="grp" ${w}><div>${r.map(x=>`<button data-c="${x.n}" aria-label="${x.n}">${icon(x.n)}</button>`).join('')}</div><span>${r.length<5?r.map(x=>x.n).join(', '):`${PACK_LAND[last(c).v]??''} ${r.length}명`} ${p}</span>${n}</div>`};
+      :`<div class="grp" data-pack="${last(c).v}" ${w}><div>${r.map(x=>`<button data-c="${x.n}" aria-label="${x.n}">${icon(x.n)}</button>`).join('')}</div><span>${r.length<5?r.map(x=>x.n).join(', '):`${PACK_LAND[last(c).v]??''} ${r.length}명`} ${p}</span><button class="num" aria-label="${g(c)}버전 전 묶음 기원의 캐릭터 모두 보기">${n}</button></div>`};
   const [y,m,d]=NEXT.date.split('.').map(Number), t=new Date(), left=Math.round((Date.UTC(y,m-1,d)-Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);
   const day='일월화수목금토'[new Date(y,m-1,d).getDay()];
   $('hero').innerHTML=`<i class="meteor" aria-hidden="true"></i><div class="in hero"><div><h2>${top[0].n}, ${g(top[0])}버전째 복각 없음</h2><p>한정 5성 가운데 가장 오래 쉬고 있어요.<br>지금은 <b>${VERS[now]} 버전</b>, 다음 <b>${NEXT.v} 버전</b>은 <b>${m}월 ${d}일(${day})</b>${left>0?`, <span style="white-space:nowrap">${left}일 남음</span>`:left===0?', 오늘':''}</p></div>
@@ -433,6 +437,16 @@ function open(n){
   <div class="db">${c.star?`<div><h3>${l?`마지막 기원: ${ago(l.v)?ago(l.v)+'버전 이전':'이번 버전'}`:'기원 기록 없음'}</h3>${l?`<p class="note" style="margin-bottom:10px">지금까지 총 ${c.runs.length}회. 버전을 누르면 그 버전의 기원 기록으로 이동해요.</p><ul class="hist">${[...c.runs].reverse().map(r=>`<li><button data-go="${r.v}" data-n="${n}" aria-label="${r.v} ${r.half} 기원 기록 보기">${r.v} ${r.half}${r.pack?' '+pk(r.v):''}</button></li>`).join('')}</ul>`:'<p class="note">시트의 기원 기록에 나온 적이 없는 캐릭터예요.</p>'}</div>`:''}
   <div><h3>주간 보스 재료</h3>${c.mats.length?'<p class="note" style="margin-bottom:10px">보스를 누르면 주보 재료로 이동해요.</p>'+c.mats.map(([i,j])=>`<button class="go" data-boss="${i+1}" data-n="${n}" aria-label="${BOSS_NAMES[i]} 주보 재료 보기"><span>${art(i)}</span>${mat(i,j)}<b>${BOSS_NAMES[i]}</b></button>`).join(''):'<p class="note">시트에 아직 재료가 없어요.</p>'}</div></div>`;
   if(!$('dlg').open)$('dlg').showModal();
+}
+// 첫 화면 순위의 숫자를 누르면: 그 묶음 기원에 나온 캐릭터를 모두 보여 주고, 그 버전으로 가는 버튼을 둔다
+function openPack(v){
+  const all=Object.values(INFO).filter(c=>c.runs.some(r=>r.pack&&r.v===v)), rest=all.filter(c=>limited(c)&&last(c).v===v), more=all.filter(c=>!rest.includes(c));
+  const [run]=all[0].runs.filter(r=>r.pack&&r.v===v), part=(t,a)=>a.length?`<div><h3>${t}</h3>${tiles(a.map(c=>c.n))}</div>`:'';
+  $('dlg').innerHTML=`<div class="db pack-box"><div class="pt"><h2 id="dn">${PACK_LAND[v]??''} 묶음 기원</h2><button data-x aria-label="닫기">×</button><p class="note">${v} 버전 ${run.half}에 ${all.length}명이 나왔고, ${ago(v)}버전이 지났어요.</p></div>
+  ${part('그 뒤로 복각이 없는 한정 5성',rest)}${part('함께 나온 다른 캐릭터',more)}
+  <button class="save" data-go="${v}">${v} 버전으로 이동</button></div>`;
+  if(!$('dlg').open)$('dlg').showModal();
+  $('dlg').scrollTop=0;
 }
 // 휴대폰에서 저장하는 사진: 복각 목록 전체를 가로 1080짜리 PNG로 그린다. 밝은 화면·어두운 화면과 상관없이 늘 밝은 색으로 그린다
 async function picture(src){
@@ -636,6 +650,7 @@ function search(){
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');
+  const grp=e.target.closest('.grp');if(grp&&!b?.dataset.c)openPack(grp.dataset.pack);
   if(b?.id==='shot')askShape();
   if(b?.dataset.shape){$('dlg').close();savePhoto($('shot'),b.dataset.shape)}
   if(b?.id==='ratio'){S.ratio=!S.ratio;b.setAttribute('aria-expanded',S.ratio);$('stats').hidden=!S.ratio}
