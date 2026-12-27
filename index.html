@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;700&family=Noto+Sans+KR:wght@600;700&display=swap">
 <style>
 /* 글씨체: 제목과 큰 숫자는 함렛, 나머지는 본고딕(Noto Sans KR). 휴대폰은 700, 넓은 화면은 600 */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1230);--ink:light-dark(#161c3a,#eaedfa);--soft:light-dark(#525a7c,#aab3d8);--line:light-dark(#d9ddec,#2f3a70);--panel:light-dark(#eff2fb,#1a2250);--sky:light-dark(#1e2f78,#172254);--sea:light-dark(#2f4fb5,#4264cc);--on:light-dark(#2f4fb5,#6f97f5);--pill:light-dark(#1e2f78,#4264cc);--gold:#eab75e;--hit:light-dark(#c2371f,#ff9a7d);--five:linear-gradient(160deg,#9a6432,#e0a95a);--four:linear-gradient(160deg,#5c5289,#a883c6);--바람행자:linear-gradient(160deg,#1f8f7c,#7fdcc0);--바위행자:linear-gradient(160deg,#a87a0c,#f0c84a);--번행자:linear-gradient(160deg,#6b35b5,#bf8cf0);--풀행자:linear-gradient(160deg,#4a7d12,#a5cf3c);--물행자:linear-gradient(160deg,#1259b8,#4fb0f5);--얼음행자:linear-gradient(160deg,#4a9dbb,#b5ecf7)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1230);--ink:light-dark(#161c3a,#eaedfa);--soft:light-dark(#525a7c,#aab3d8);--line:light-dark(#d9ddec,#2f3a70);--panel:light-dark(#eff2fb,#1a2250);--sky:light-dark(#1e2f78,#172254);--sea:light-dark(#2f4fb5,#4264cc);--on:light-dark(#2f4fb5,#6f97f5);--pill:light-dark(#1e2f78,#4264cc);--gold:#eab75e;--hit:light-dark(#c2371f,#ff9a7d);--five:linear-gradient(160deg,#9a6432,#e0a95a);--four:linear-gradient(160deg,#5c5289,#a883c6);--바람행자:linear-gradient(160deg,#1f8f7c,#7fdcc0);--바위행자:linear-gradient(160deg,#a87a0c,#f0c84a);--번개행자:linear-gradient(160deg,#6b35b5,#bf8cf0);--풀행자:linear-gradient(160deg,#4a7d12,#a5cf3c);--물행자:linear-gradient(160deg,#1259b8,#4fb0f5);--얼음행자:linear-gradient(160deg,#4a9dbb,#b5ecf7)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px}
@@ -342,7 +342,7 @@ rerun(){
 },
 boss(){
   return `<h2>주간 보스 재료와 쓰는 캐릭터</h2>
-  <label class="one-find">캐릭터나 보스 이름<input id="find" type="search" placeholder="예: 호두, 사그라든 화염의 마녀 or 시뇨라" autocomplete="off"></label>
+  <label class="one-find">캐릭터나 보스 이름<input id="find" type="search" placeholder="예: 벤티, 사그라든 화염의 마녀 or 시뇨라" autocomplete="off"></label>
   <p class="note" id="found" role="status" style="margin-bottom:20px"></p><div class="jump" id="jump">${JUMP.map(i=>`<button data-boss="${i+1}" aria-label="${BOSS_NAMES[i]}로 이동"><span>${art(i,1)}</span>${BOSS_SHORT[i]}</button>`).join('')}</div><div id="blist"></div>`;
 },
 roster(){
@@ -360,7 +360,7 @@ log(){
 
 // 띄어쓰기와 「」· 기호는 무시하고 찾는다
 const norm=s=>s.replace(/[\s「」·]/g,'');
-const match=(n,k)=>norm(n).includes(k)||n.endsWith('행자')&&('여행자'.startsWith(k)&&k.length>1||'번개행자'.startsWith(k)&&n==='번행자');
+const match=(n,k)=>norm(n).includes(k)||n.endsWith('행자')&&('여행자'.startsWith(k)&&k.length>1||'번행자'.startsWith(k)&&n==='번개행자');
 const isBoss=(i,k)=>[BOSS_NAMES[i],...BOSS_ALIAS[BOSS_NAMES[i]]??[]].some(n=>norm(n).includes(k));
 const using=(i,k)=>[0,1,2].filter(j=>BOSSES[i][j].some(n=>match(n,k)));
 // 보스 이름이 맞으면 재료 전부, 아니면 그 캐릭터가 쓰는 재료만. "호두 타르탈리아"처럼 둘을 함께 쓰면 둘 다 맞는 것만
