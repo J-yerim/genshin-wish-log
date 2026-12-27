@@ -98,7 +98,7 @@ main{padding-block:34px 72px}
 .jump{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:10px 8px;margin-bottom:28px}.jump button{border:0;padding:0;background:none;font-size:13px;line-height:1.25;text-align:center}.jump button:hover span{filter:brightness(1.1)}.jump span{display:block;border-radius:10px;overflow:hidden;margin-bottom:5px}.jump .art{padding:3px}
 .boss{display:grid;border-radius:14px;overflow:hidden;background:var(--panel)}
 #blist{display:grid;gap:18px}
-.art{display:grid;place-items:center;align-content:center;padding:10px}
+.art{display:grid;place-items:center;align-content:center;padding:10px;background:#071140 url(sky.webp) 50%/cover no-repeat}/* 게임의 보스 화면 같은 밤하늘 */
 .art i{display:block;width:100%;max-width:240px;aspect-ratio:1;background:url(bosses.webp) 0 0/500% auto no-repeat}
 .who{display:flex;flex-direction:column}.who .art{flex:1}.who h3{display:grid;place-items:center;text-align:center;font-size:17px;line-height:1.25;letter-spacing:-.03em;padding:2px 4px;height:52px;text-wrap:balance}
 .mat+.mat{border-top:1px solid var(--line)}
@@ -270,7 +270,7 @@ const nth=(n,v,half)=>info(n).runs.findIndex(r=>r.v===v&&r.half===half)+1;
 const logTiles=(a,v,half)=>`<div class="tiles">${a.map(n=>{const k=nth(n,v,half);
   return `<button class="t" data-c="${n}"><span style="${bg(n)}">${icon(n)}${k===1?'<svg class="new" viewBox="0 0 92 44" role="img" aria-label="첫 기원"><use href="#new"/></svg>':''}<em role="img" aria-label="${k}번째 기원">${digits(k)}</em></span>${n}</button>`}).join('')}</div>`;
 const mat=(i,j)=>`<i class="mi" style="${pos(i*3+j,9,Math.ceil(BOSSES.length/3))}" role="img" aria-label="${BOSS_NAMES[i]} 재료 ${j+1}"></i>`;
-const art=(i,plain)=>`<div class="art" style="${landBg(BOSS_LAND[i])}"><i style="${pos(i,5,Math.ceil(BOSSES.length/5))}" ${plain?'aria-hidden="true"':`role="img" aria-label="${BOSS_NAMES[i]}"`}></i></div>`;
+const art=(i,plain)=>`<div class="art"><i style="${pos(i,5,Math.ceil(BOSSES.length/5))}" ${plain?'aria-hidden="true"':`role="img" aria-label="${BOSS_NAMES[i]}"`}></i></div>`;
 const chips=(key,opts)=>`<div class="chips">${opts.map(([v,t])=>`<button data-k="${key}" data-v="${v}" aria-pressed="${S[key]===v}">${t}</button>`).join('')}</div>`;
 const S={kind:'five',order:'old',star:'all',sex:'all',major:VERS[now][0],find:'',ratio:false};
 
@@ -301,10 +301,6 @@ const LANDS={
   6:[['노드크라이','nodkrai','#7c86c9','#3b437f']],
   7:[['스네즈나야','snezhnaya','#6cc3e0','#6cc3e0']]};
 // 보스 배경은 위의 나라 색을 쓰되, 몬드·스네즈나야 말고는 10% 어둡게 한다.
-const landBg=n=>{
-  const c=Object.values(LANDS).flat().find(l=>l[0]===n)[2];
-  return `background:${['몬드','스네즈나야'].includes(n)?c:`color-mix(in srgb,${c} 90%,#000)`}`;
-};
 // 바로가기는 나라 순서로
 const JUMP=Object.values(LANDS).flat().flatMap(l=>BOSS_LAND.flatMap((n,i)=>n===l[0]?[i]:[]));
 function land(m){
