@@ -13,7 +13,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:700 16px/1.55 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 16px/1.55 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip;word-break:keep-all;touch-action:pan-y pinch-zoom}
 h1,h2,h3{font-family:Hahmlet,serif;line-height:1.15;margin:0;font-weight:700}
 h2{font-size:clamp(27px,3.4vw,38px);text-wrap:balance}h3{font-size:20px}p{margin:0}
 b,strong,small{font-weight:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}
@@ -704,7 +704,33 @@ document.addEventListener('click',e=>{
 });
 $('q').addEventListener('input',search);$('q').addEventListener('focus',search);
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)$('hits').querySelector('button')?.click();if(e.key==='Escape')$('hits').hidden=true});
-addEventListener('hashchange',route);
+addEventListener('hashchange',()=>{route();if(slide){glide(slide*60,0,1);slide=0}});
+// 휴대폰에서 화면을 옆으로 밀면 옆 탭으로 간다. 위아래로 미는 것은 브라우저가 맡고(touch-action), 화면 맨 가장자리에서 시작한 것은 휴대폰의 뒤로가기다
+let drag=null, slide=0;
+const tabs=[...document.querySelectorAll('nav a')], paper=[$('hero'),$('main')];
+const shift=x=>paper.forEach(e=>e.style.translate=x?x+'px':'');
+const glide=(x,to,fade)=>{shift(0);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)paper.forEach(e=>e.animate([{translate:x+'px',opacity:fade?0:1},{translate:to+'px',opacity:1}],{duration:200,easing:'ease-out'}))};
+const drop=()=>{if(drag?.on)glide(drag.x,0);drag=null};
+document.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary)return drop();
+  const x=e.clientX, zoom=visualViewport?.scale>1.01;
+  drag=e.pointerType==='touch'&&!zoom&&x>24&&x<innerWidth-24&&e.target.closest('main,#hero')&&!e.target.closest('input')?{x0:x,y0:e.clientY,t:e.timeStamp,x:0}:null;
+});
+document.addEventListener('pointermove',e=>{
+  if(!drag||!e.isPrimary)return;
+  const dx=e.clientX-drag.x0, dy=e.clientY-drag.y0;
+  if(!drag.on){if(Math.hypot(dx,dy)<10)return;if(Math.abs(dx)<Math.abs(dy)*1.5){drag=null;return}drag.on=true}
+  drag.next=tabs[tabs.findIndex(a=>a.hasAttribute('aria-current'))-Math.sign(dx)];
+  shift(drag.x=dx*(drag.next?.5:.15));
+});
+document.addEventListener('pointerup',e=>{
+  if(!drag?.on)return drag=null;
+  const dx=e.clientX-drag.x0, far=Math.abs(dx);
+  if(drag.next&&(far>innerWidth*.22||far>36&&far/(e.timeStamp-drag.t)>.4)){shift(0);slide=-Math.sign(dx);location.hash=drag.next.hash;drag=null}
+  else drop();
+});
+document.addEventListener('pointercancel',drop);
+visualViewport?.addEventListener('resize',()=>document.body.style.touchAction=visualViewport.scale>1.01?'auto':''); // 확대했을 때는 옆으로 움직여 볼 수 있게
 for(const t of ['pointerover','pointerdown'])document.addEventListener(t,e=>{const b=e.target.closest('[data-c]');if(b)getCard(b.dataset.c,true)});
 addEventListener('scroll',lookCards,{passive:true});addEventListener('load',lookCards);
 new MutationObserver(lookCards).observe(document.body,{childList:true,subtree:true});
