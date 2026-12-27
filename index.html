@@ -615,8 +615,8 @@ function askShape(){
   const face='<rect width="7" height="7" rx="1.5"/>', row=(x,y,n)=>`<g transform="translate(${x} ${y})"><rect class="n" width="8" height="7" rx="1.5"/>${Array.from({length:n},(_,i)=>`<g transform="translate(${12+i*9} 0)">${face}</g>`).join('')}</g>`;
   const pic=(w,h,rows)=>`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><rect class="p" x=".5" y=".5" width="${w-1}" height="${h-1}" rx="4"/><path class="h" d="M.5 13V4.5a4 4 0 0 1 4-4H${w-4.5}a4 4 0 0 1 4 4V13z"/>${rows}</svg>`;
   $('dlg').innerHTML=`<div class="shot"><h3 id="dn">어떤 모양으로 저장할까요?</h3><div class="shapes">
-  <button data-shape="tall">${pic(62,96,[0,1,2,3,4,5].map(i=>row(7,19+i*12.5,[2,4,1,3,4,2][i])).join(''))}<b>세로로 길게</b></button>
-  <button data-shape="wide">${pic(118,82,[0,1,2,3].map(i=>row(7,20+i*15,[1,3,2,3][i])+row(63,20+i*15,[4,2,4,1][i])).join(''))}<b>PC 화면처럼</b></button></div><button class="quiet" data-x>취소</button></div>`;
+  <button data-shape="tall">${pic(62,96,[0,1,2,3,4,5].map(i=>row(7,19+i*12.5,[2,4,1,3,4,2][i])).join(''))}<b>1열</b></button>
+  <button data-shape="wide">${pic(118,82,[0,1,2,3].map(i=>row(7,20+i*15,[1,3,2,3][i])+row(63,20+i*15,[4,2,4,1][i])).join(''))}<b>2열</b></button></div><button class="quiet" data-x>취소</button></div>`;
   if(!$('dlg').open)$('dlg').showModal();
 }
 async function savePhoto(b,shape){
