@@ -302,6 +302,8 @@ const S={kind:'five',order:'old',star:'all',sex:'all',major:VERS[now][0],find:''
 const limited=c=>c.star===5&&!STANDARD.includes(c.n);
 // 한정 5성만 볼 때는 마지막 기원이 묶음이었던 캐릭터도 넣고, 전체에서는 묶음 칸에 따로 둔다
 const kinds=[['five','한정 5성',c=>limited(c)&&(S.kind==='five'||!last(c).pack)],['four','4성',c=>c.star===4],['pack','묶음·귀환 기원',c=>c.star===5&&last(c).pack]];
+// 같은 칸 안에서는 기원 횟수가 적은 순, 같으면 시트에 적힌 순
+const few=(x,y)=>x.runs.length-y.runs.length||last(x).i-last(y).i;
 const ran=Object.values(INFO).filter(c=>c.runs.length);
 
 function hero(){
@@ -309,6 +311,7 @@ function hero(){
   // 순위: 마지막 기원이 같은 묶음이면 한 줄에 모은다
   const rows=[];
   for(const c of top.slice(1)){const m=last(c).pack&&rows.find(r=>last(r[0]).pack&&last(r[0]).v===last(c).v);m?m.push(c):rows.push([c])}
+  rows.forEach(r=>r.sort(few));
   const row=r=>{
     const c=r[0], w=`style="width:${g(c)/g(rows[0][0])*100}%"`, p=last(c).pack?pk(last(c).v):'', n=`<strong>${g(c)}</strong>`;
     return r.length<2?`<button data-c="${c.n}" ${w}>${icon(c.n)}<span>${c.n}${p}</span>${n}</button>`
@@ -348,7 +351,7 @@ function rerunList(){
   if(S.order==='new')vs.reverse();
   // 시트처럼 전반이 앞에, 후반이 뒤에, 그 안에서는 횟수가 적은 순으로. 묶음은 맨 뒤에
   const half=c=>['전반','중반','후반'].indexOf(last(c).half);
-  const cell=(v,k)=>ran.filter(c=>last(c).v===v&&k[2](c)).sort((x,y)=>!!last(x).pack-!!last(y).pack||(last(x).pack?0:half(x)-half(y))||x.runs.length-y.runs.length||last(x).i-last(y).i);
+  const cell=(v,k)=>ran.filter(c=>last(c).v===v&&k[2](c)).sort((x,y)=>!!last(x).pack-!!last(y).pack||(last(x).pack?0:half(x)-half(y))||few(x,y));
   // 전체로 볼 때 4성은 전반과 후반을 다른 줄에 둔다 (3명씩)
   const br=(a,i,k)=>ks.length>1&&k[0]==='four'&&i>0&&last(a[i]).half!==last(a[i-1]).half;
   return {ks,vs,cell,br};
@@ -445,7 +448,7 @@ function open(n){
 }
 // 첫 화면 순위의 숫자를 누르면: 그 묶음 기원에 나온 캐릭터를 모두 보여 주고, 그 버전으로 가는 버튼을 둔다
 function openPack(v){
-  const all=Object.values(INFO).filter(c=>c.runs.some(r=>r.pack&&r.v===v)), rest=all.filter(c=>limited(c)&&last(c).v===v), more=all.filter(c=>!rest.includes(c));
+  const all=Object.values(INFO).filter(c=>c.runs.some(r=>r.pack&&r.v===v)).sort(few), rest=all.filter(c=>limited(c)&&last(c).v===v), more=all.filter(c=>!rest.includes(c));
   const [run]=all[0].runs.filter(r=>r.pack&&r.v===v), part=(t,a)=>a.length?`<div><h3>${t}</h3>${tiles(a.map(c=>c.n))}</div>`:'';
   $('packs').innerHTML=`<div class="db pack-box"><div class="pt"><h2 id="pn">${PACK_LAND[v]??''} 묶음 기원</h2><button data-x aria-label="닫기">×</button><p class="note">${v} 버전 ${run.half}에 ${all.length}명이 나왔고, ${ago(v)}버전이 지났어요.</p></div>
   ${part('그 뒤로 복각이 없는 한정 5성',rest)}${part('함께 나온 다른 캐릭터',more)}
