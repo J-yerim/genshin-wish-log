@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>원신 기원·육성 도감</title>
 <meta name="claude:search" content="원신 캐릭터의 복각 간격, 주간 보스 재료, 캐릭터 목록과 성비, 버전별 기원 기록을 보는 한국어 도감. 캐릭터나 주간 보스를 검색하거나 눌러 복각 이력과 필요한 주보 재료를 한 번에 확인한다. 밤하늘색 첫 화면에 금빛 별똥별이 떨어지고, 등급별 금색·보라색 캐릭터 아이콘을 늘어놓은 모습. 원신 복각표, 기원 로그, Genshin banner history.">
-<meta name="viewport" content="width=device-width">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;700&family=Noto+Sans+KR:wght@600;700&display=swap">
 <style id="css">
@@ -12,7 +12,8 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1230);--ink:light-dark(#161c3a,#eaedfa);--soft:light-dark(#525a7c,#aab3d8);--line:light-dark(#d9ddec,#2f3a70);--panel:light-dark(#eff2fb,#1a2250);--sky:light-dark(#1e2f78,#172254);--sea:light-dark(#2f4fb5,#4264cc);--on:light-dark(#2f4fb5,#6f97f5);--pill:light-dark(#1e2f78,#4264cc);--gold:#eab75e;--hit:light-dark(#c2371f,#ff9a7d);--five:linear-gradient(160deg,#9a6432,#e0a95a);--four:linear-gradient(160deg,#5c5289,#a883c6);--바람행자:linear-gradient(160deg,#1f8f7c,#7fdcc0);--바위행자:linear-gradient(160deg,#a87a0c,#f0c84a);--번개행자:linear-gradient(160deg,#6b35b5,#bf8cf0);--풀행자:linear-gradient(160deg,#4a7d12,#a5cf3c);--물행자:linear-gradient(160deg,#1259b8,#4fb0f5);--얼음행자:linear-gradient(160deg,#4a9dbb,#b5ecf7)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:84px}
+/* html과 body 둘 다 잘라야 한다. body에만 쓰면 밀어서 넘길 때 옆으로 나간 만큼 휴대폰 화면이 축소된다 */
+html{scroll-padding-top:84px;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:700 16px/1.55 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip;word-break:keep-all;touch-action:pan-y pinch-zoom}
 h1,h2,h3{font-family:Hahmlet,serif;line-height:1.15;margin:0;font-weight:700}
 h2{font-size:clamp(27px,3.4vw,38px);text-wrap:balance}h3{font-size:20px}p{margin:0}
