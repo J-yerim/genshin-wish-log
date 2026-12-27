@@ -5,6 +5,7 @@
 <title>원신 기원·육성 도감</title>
 <meta name="claude:search" content="원신 캐릭터의 복각 간격, 주간 보스 재료, 캐릭터 목록과 성비, 버전별 기원 기록을 보는 한국어 도감. 캐릭터나 주간 보스를 검색하거나 눌러 복각 이력과 필요한 주보 재료를 한 번에 확인한다. 밤하늘색 첫 화면에 금빛 별똥별이 떨어지고, 등급별 금색·보라색 캐릭터 아이콘을 늘어놓은 모습. 원신 복각표, 기원 로그, Genshin banner history.">
 <meta name="viewport" content="width=device-width">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;700&family=Noto+Sans+KR:wght@600;700&display=swap">
 <style id="css">
 /* 글씨체: 제목과 큰 숫자는 함렛, 나머지는 본고딕(Noto Sans KR). 휴대폰은 700, 넓은 화면은 600 */
@@ -71,7 +72,7 @@ main{padding-block:34px 72px}
 .key{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0 0 22px;padding:0;color:var(--soft);font-size:15px}
 .key li{display:flex;align-items:center;gap:8px}.key em{display:inline-flex;align-items:center;justify-content:center;flex:none;height:18px;min-width:20px;padding:0 5px;border-radius:5px;color:#fff;background:light-dark(#10163ab8,#4a5590)}.key em svg{display:block;height:9.84px;fill:#fff}
 
-.ic{display:block;aspect-ratio:1;background:url(chars.webp) 0 0/1200% auto no-repeat}
+.ic{display:block;aspect-ratio:1}.ic img,.art i img,.mi i img{display:block;width:100%;height:100%;pointer-events:none}
 .no{display:grid;place-items:center;background:none;color:#fff;font:700 24px Hahmlet,serif}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,72px);gap:10px 8px;align-items:start}
 .t{border:0;padding:0;background:none;font-size:13px;line-height:1.25;text-align:center}
@@ -102,12 +103,12 @@ main{padding-block:34px 72px}
 .boss{--card:calc(100cqw - 2px);display:grid;border-radius:14px;overflow:hidden;background:var(--panel)}
 #blist{display:grid;gap:18px;container-type:inline-size}
 .art{display:grid;place-items:center;align-content:center;padding:10px;background:#071140 url(sky.webp) 50%/cover no-repeat}/* 게임의 보스 화면 같은 밤하늘 */
-.art i{display:block;width:100%;max-width:240px;aspect-ratio:1;background:url(bosses.webp) 0 0/500% auto no-repeat}
+.art i{display:block;width:100%;max-width:240px;aspect-ratio:1}
 .who{display:flex;flex-direction:column}.who .art{flex:1}.who h3{display:grid;place-items:center;text-align:center;font-size:17px;line-height:1.25;letter-spacing:-.03em;padding:2px 4px;height:52px;text-wrap:balance}
 .mat+.mat{border-top:1px solid var(--line)}
 .mat .me>span,.log .me>span{outline:3px solid var(--hit);outline-offset:2px}
 .mi{display:grid;align-items:center;width:60px;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#c79d62}
-.mi i{width:88%;margin:auto;aspect-ratio:1;background:url(mats.webp) 0 0/900% auto no-repeat}
+.mi i{width:88%;margin:auto;aspect-ratio:1}
 .boss.on{outline:3px solid var(--gold);outline-offset:3px}
 
 /* 성비: 고리 세 칸. --w는 여캐의 비율(%) */
@@ -264,7 +265,7 @@ body,.gap small{font-weight:600}main{will-change:transform}
 <dialog id="packs" aria-labelledby="pn"></dialog>
 <dialog id="dlg" aria-labelledby="dn"></dialog>
 <script src="data.js"></script>
-<script src="cards/mini.js" defer></script>
+<script src="cards/mini.js" defer fetchpriority="low"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -283,9 +284,10 @@ BOSSES.forEach((b,i)=>b.forEach((m,j)=>m.forEach(n=>info(n).mats.push([i,j]))));
 const born=c=>{const v=DEBUT[c.n]??c.runs[0].v;return `${v} 버전 출시${VERS.includes(v)?'':' 예정'}`};
 const ago=v=>now-VERS.indexOf(v), last=c=>c.runs.at(-1);
 
-const pos=(i,cols,rows)=>`background-position:${i%cols/(cols-1)*100}% ${(i/cols|0)/(rows-1)*100}%`;
-const icon=n=>{const i=ICONS.indexOf(n.endsWith('행자')?'여행자':n);
-  return i<0?`<span class="ic no">${n[0]}</span>`:`<span class="ic" style="${pos(i,12,Math.ceil(ICONS.length/12))}"></span>`};
+// 그림은 한 장씩 나눠 두고, 화면에 보일 때가 되면 받는다. 파일 이름은 ICONS·BOSSES의 순서다
+const pic=src=>`<img src="${src}.webp" alt="" loading="lazy" decoding="async">`, face=n=>ICONS.indexOf(n.endsWith('행자')?'여행자':n);
+const icon=n=>{const i=face(n);
+  return i<0?`<span class="ic no">${n[0]}</span>`:`<span class="ic">${pic('chars/'+i)}</span>`};
 // 배경색: 5성 금색, 4성 보라색, 여행자는 원소 색
 const bg=n=>`background:var(--${{5:'five',4:'four'}[info(n).star]??n})`;
 // 묶음 표시: 색은 그 묶음 기원의 색 (data.js에 없으면 회색)
@@ -301,8 +303,9 @@ const tiles=a=>`<div class="tiles">${a.map(n=>tile(n)).join('')}</div>`;
 const nth=(n,v,half)=>info(n).runs.findIndex(r=>r.v===v&&r.half===half)+1;
 const logTiles=(a,v,half)=>`<div class="tiles">${a.map(n=>{const k=nth(n,v,half);
   return `<button class="t" data-c="${n}"><span style="${bg(n)}">${icon(n)}${k===1?'<svg class="new" viewBox="0 0 92 44" role="img" aria-label="첫 기원"><use href="#new"/></svg>':''}<em role="img" aria-label="${k}번째 기원">${digits(k)}</em></span>${n}</button>`}).join('')}</div>`;
-const mat=(i,j)=>`<i class="mi" role="img" aria-label="${BOSS_NAMES[i]} 재료 ${j+1}"><i style="${pos(i*3+j,9,Math.ceil(BOSSES.length/3))}"></i></i>`;
-const art=(i,plain)=>`<div class="art"><i style="${pos(i,5,Math.ceil(BOSSES.length/5))}" ${plain?'aria-hidden="true"':`role="img" aria-label="${BOSS_NAMES[i]}"`}></i></div>`;
+const mat=(i,j)=>`<i class="mi" role="img" aria-label="${BOSS_NAMES[i]} 재료 ${j+1}"><i>${pic('mats/'+(i*3+j))}</i></i>`;
+// small: 바로가기 단추에 쓰는 작은 그림
+const art=(i,plain,small)=>`<div class="art"><i ${plain?'aria-hidden="true"':`role="img" aria-label="${BOSS_NAMES[i]}"`}>${pic(`bosses/${i}${small?'s':''}`)}</i></div>`;
 const chips=(key,opts)=>`<div class="chips">${opts.map(([v,t])=>`<button data-k="${key}" data-v="${v}" aria-pressed="${S[key]===v}">${t}</button>`).join('')}</div>`;
 const S={kind:'five',order:'old',star:'all',sex:'all',major:VERS[now][0],find:'',ratio:false};
 
@@ -329,7 +332,7 @@ function hero(){
   <div class="wait"><button class="top1" data-c="${top[0].n}">${icon(top[0].n)}<span>${top[0].n}<strong>${g(top[0])}</strong></span></button><div>${rows.slice(0,4).map(row).join('')}</div></div></div>`;
 }
 
-const logo=l=>`<span class="logo" style="background:${l[3]??PACK_COLOR[l[0]]}"><img src="nation/${l[1]}.png" alt="${l[0]}"></span>`;
+const logo=l=>`<span class="logo" style="background:${l[3]??PACK_COLOR[l[0]]}"><img src="nation/${l[1]}.webp" alt="${l[0]}"></span>`;
 // 배지 읽는 법
 const key=a=>`<ul class="key">${a.map(([m,t])=>`<li>${m}${t}</li>`).join('')}</ul>`;
 const numKey=k=>`<em aria-hidden="true">${digits(k)}</em>`;
@@ -385,7 +388,7 @@ rerun(){
 boss(){
   return `<h2>주간 보스 재료와 쓰는 캐릭터</h2>
   <label class="one-find">캐릭터나 보스 이름<input id="find" type="search" placeholder="예: 벤티, 사그라든 화염의 마녀 or 시뇨라" autocomplete="off"></label>
-  <p class="note" id="found" role="status" style="margin-bottom:20px"></p><div class="jump" id="jump">${JUMP.map(i=>`<button data-boss="${i+1}" aria-label="${BOSS_NAMES[i]}로 이동"><span>${art(i,1)}</span>${BOSS_SHORT[i]}</button>`).join('')}</div><div id="blist"></div>`;
+  <p class="note" id="found" role="status" style="margin-bottom:20px"></p><div class="jump" id="jump">${JUMP.map(i=>`<button data-boss="${i+1}" aria-label="${BOSS_NAMES[i]}로 이동"><span>${art(i,1,1)}</span>${BOSS_SHORT[i]}</button>`).join('')}</div><div id="blist"></div>`;
 },
 roster(){
   const list=ROSTER.filter(r=>(S.star==='all'||r[1]==S.star)&&(S.sex==='all'||r[2]===S.sex));
@@ -462,8 +465,9 @@ function getCard(n,rush){
 function nextCard(){while(busy<2&&wait.length)getCard(wait.shift())}
 function seenCards(){
   if(document.readyState!=='complete'||navigator.connection?.saveData)return;
-  wait.length=0;
-  document.querySelectorAll('[data-c]').forEach(b=>{const r=b.getBoundingClientRect();if(r.width&&r.bottom>0&&r.top<innerHeight)wait.push(b.dataset.c)});
+  const seen=[...document.querySelectorAll('[data-c]')].filter(b=>{const r=b.getBoundingClientRect();return r.width&&r.bottom>0&&r.top<innerHeight});
+  if(seen.some(b=>b.querySelector('img')?.complete===false))return lookCards(); // 캐릭터 그림이 먼저다
+  wait.splice(0,wait.length,...seen.map(b=>b.dataset.c));
   nextCard();
 }
 const lookCards=()=>{clearTimeout(soon);soon=setTimeout(seenCards,200)};
@@ -490,13 +494,14 @@ async function picture(src){
   try{return await createImageBitmap(await (await fetch(src)).blob())}
   catch{const i=new Image();i.src=src;await i.decode();return i}
 }
+const faces=async a=>Object.fromEntries(await Promise.all([...new Set(a)].filter(n=>face(n)>=0).map(async n=>[n,await picture(`chars/${face(n)}.webp`)])));
 async function drawRerun(){
   const {ks,vs,cell,br}=rerunList(), W=1080, P=48, X=258, T=112, G=20, COLS=6;
   const NG="'Noto Sans KR',system-ui,sans-serif", HM='Hahmlet,serif', INK='#161c3a', SOFT='#525a7c';
   const rows=vs.map(v=>({v,groups:ks.map(k=>({k,a:cell(v,k)})).filter(g=>g.a.length)}));
   const names=[...new Set(vs.flatMap(v=>(LANDS[v[0]]??[]).map(l=>l[1])))];
   const text=[...new Set($('main').textContent+'원신 복각 정리버전 기준마지막 기원 이후 지난·숫자는 총 횟수0123456789.')].join('');
-  const [sheet,...logos]=await Promise.all([picture('chars.webp'),...names.map(n=>picture(`nation/${n}.png`)),
+  const [heads,...logos]=await Promise.all([faces(rows.flatMap(r=>r.groups.flatMap(g=>g.a.map(x=>x.n)))),...names.map(n=>picture(`nation/${n}.webp`)),
     ...[`700 20px ${NG}`,`700 50px ${HM}`].map(f=>document.fonts.load(f,text).catch(()=>{}))]);
   const logo=Object.fromEntries(names.map((n,i)=>[n,logos[i]]));
   const cv=document.createElement('canvas'), c=cv.getContext('2d');
@@ -520,13 +525,11 @@ async function drawRerun(){
   put(`${VERS[now]} 버전 기준 · ${S.kind==='all'?'전체':ks[0][1]} · 숫자는 총 기원 횟수`,P,122,`700 23px ${NG}`,'#c9d3f5');
   const glyph=(id,x,y,k)=>{c.save();c.translate(x,y);c.scale(k,k);c.fillStyle='#fff';c.fill(new Path2D($(id).getAttribute('d')));c.restore()};
   const grad=(x,y,a,b)=>{const g=c.createLinearGradient(x+T*.3,y,x+T*.7,y+T);g.addColorStop(0,a);g.addColorStop(1,b);return g};
-  const cellPx=sheet.width/12;
-  const face=(ch,x,y,v,mark)=>{
+  const tileAt=(ch,x,y,v,mark)=>{
     c.save();c.beginPath();c.roundRect(x,y,T,T,14);c.clip();
     c.fillStyle=ch.star===4?grad(x,y,'#5c5289','#a883c6'):grad(x,y,'#9a6432','#e0a95a');c.fillRect(x,y,T,T);
-    const i=ICONS.indexOf(ch.n);
-    if(i<0)put(ch.n[0],x+T/2,y+T/2+13,`700 38px ${HM}`,'#fff','center');
-    else c.drawImage(sheet,i%12*cellPx,(i/12|0)*cellPx,cellPx,cellPx,x,y,T,T);
+    if(!heads[ch.n])put(ch.n[0],x+T/2,y+T/2+13,`700 38px ${HM}`,'#fff','center');
+    else c.drawImage(heads[ch.n],x,y,T,T);
     // 오른쪽 아래 횟수
     const k=.216, s=[...String(ch.runs.length)], w=(s.reduce((a,d)=>a+DIGIT[d][0]+8,-8))*k, bw=Math.max(29,w+16), bh=27;
     c.fillStyle='#10163ab8';c.beginPath();c.roundRect(x+T-bw,y+T-bh,bw,bh,[11,0,0,0]);c.fill();
@@ -554,7 +557,7 @@ async function drawRerun(){
     for(const g of r.groups){
       if(LAB)put(g.k[1],X,gy+20,`700 21px ${NG}`,INK);
       gy+=LAB;
-      for(const l of g.lines){l.part.forEach((ch,i)=>face(ch,X+i*(T+G),gy,r.v,marked(ch,g.k)));gy+=l.h}
+      for(const l of g.lines){l.part.forEach((ch,i)=>tileAt(ch,X+i*(T+G),gy,r.v,marked(ch,g.k)));gy+=l.h}
     }
     y+=r.h;
   });
@@ -581,7 +584,7 @@ async function drawWide(){
 async function drawList(main,area=1/0){
   const NG="'Noto Sans KR',system-ui,sans-serif", INK='#161c3a', SOFT='#525a7c', PAD=44, HEAD=112;
   const logos=[...new Set([...main.querySelectorAll('.nat img')].map(i=>i.getAttribute('src')))];
-  const [sheet,...pics]=await Promise.all([picture('chars.webp'),...logos.map(picture),document.fonts.ready,
+  const [heads,...pics]=await Promise.all([faces([...main.querySelectorAll('.row .t')].map(t=>t.dataset.c)),...logos.map(picture),document.fonts.ready,
     ...[`600 17px ${NG}`,'700 34px Hahmlet'].map(f=>document.fonts.load(f,main.textContent+'원신 복각 정리버전 기준전체한정성묶음·귀환 기원숫자는 총 횟수0123456789.').catch(()=>{}))]);
   const rows=[...main.querySelectorAll('.row')].filter(r=>r.offsetWidth), box=rows.map(r=>r.getBoundingClientRect());
   const L=Math.min(...box.map(b=>b.left)), R=Math.max(...box.map(b=>b.right)), top=box[0].top, end=Math.max(...box.map(b=>b.bottom));
@@ -607,13 +610,12 @@ async function drawList(main,area=1/0){
     c.fillStyle=getComputedStyle(e).backgroundColor;shape(e,b);c.fill();
     c.save();c.shadowColor='#3a1c0099';c.shadowBlur=2*k;c.shadowOffsetY=k;c.drawImage(pics[logos.indexOf(img.getAttribute('src'))],i.x,i.y,i.w,i.h);c.restore();
   }
-  const px=sheet.width/12;
   for(const t of main.querySelectorAll('.row .t')){
-    const n=t.dataset.c, e=t.firstElementChild, b=at(e), i=ICONS.indexOf(n), [from,to]=info(n).star===4?['#5c5289','#a883c6']:['#9a6432','#e0a95a'];
+    const n=t.dataset.c, e=t.firstElementChild, b=at(e), [from,to]=info(n).star===4?['#5c5289','#a883c6']:['#9a6432','#e0a95a'];
     c.save();shape(e,b);c.clip();
     // linear-gradient(160deg)
     const g=c.createLinearGradient(b.x+b.w*.281,b.y-b.h*.102,b.x+b.w*.719,b.y+b.h*1.102);g.addColorStop(0,from);g.addColorStop(1,to);c.fillStyle=g;c.fillRect(b.x,b.y,b.w,b.h);
-    if(i>=0)c.drawImage(sheet,i%12*px,(i/12|0)*px,px,px,b.x,b.y,b.w,b.h);
+    if(heads[n])c.drawImage(heads[n],b.x,b.y,b.w,b.h);
     const em=e.querySelector('em'), pk=e.querySelector('.pk');
     if(em){c.fillStyle='#10163ab8';shape(em,at(em));c.fill();glyphs(em.querySelector('svg'))}
     if(pk){shape(pk,at(pk));c.fillStyle=getComputedStyle(pk).backgroundColor;c.lineWidth=1.8;c.strokeStyle='#fffc';c.stroke();c.fill();glyphs(pk.querySelector('svg'))}
