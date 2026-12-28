@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;700&family=Noto+Sans+KR:wght@600;700&display=swap">
 <style id="css">
 /* 글씨체: 제목과 큰 숫자는 함렛, 나머지는 본고딕(Noto Sans KR). 휴대폰은 700, 넓은 화면은 600 */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1230);--ink:light-dark(#161c3a,#eaedfa);--soft:light-dark(#525a7c,#aab3d8);--line:light-dark(#d9ddec,#2f3a70);--panel:light-dark(#eff2fb,#1a2250);--sky:light-dark(#1e2f78,#172254);--sea:light-dark(#2f4fb5,#4264cc);--on:light-dark(#2f4fb5,#6f97f5);--pill:light-dark(#1e2f78,#4264cc);--gold:#eab75e;--hit:light-dark(#c2371f,#ff9a7d);--five:linear-gradient(160deg,#9a6432,#e0a95a);--four:linear-gradient(160deg,#5c5289,#a883c6);--바람행자:linear-gradient(160deg,#1f8f7c,#7fdcc0);--바위행자:linear-gradient(160deg,#a87a0c,#f0c84a);--번개행자:linear-gradient(160deg,#6b35b5,#bf8cf0);--풀행자:linear-gradient(160deg,#4a7d12,#a5cf3c);--물행자:linear-gradient(160deg,#1259b8,#4fb0f5);--얼음행자:linear-gradient(160deg,#4a9dbb,#b5ecf7)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1230);--ink:light-dark(#161c3a,#eaedfa);--soft:light-dark(#525a7c,#aab3d8);--line:light-dark(#d9ddec,#2f3a70);--rim:light-dark(#0000,#44529a);--panel:light-dark(#eff2fb,#1a2250);--sky:light-dark(#1e2f78,#172254);--sea:light-dark(#2f4fb5,#4264cc);--on:light-dark(#2f4fb5,#6f97f5);--pill:light-dark(#1e2f78,#4264cc);--gold:#eab75e;--hit:light-dark(#c2371f,#ff9a7d);--five:linear-gradient(160deg,#9a6432,#e0a95a);--four:linear-gradient(160deg,#5c5289,#a883c6);--바람행자:linear-gradient(160deg,#1f8f7c,#7fdcc0);--바위행자:linear-gradient(160deg,#a87a0c,#f0c84a);--번개행자:linear-gradient(160deg,#6b35b5,#bf8cf0);--풀행자:linear-gradient(160deg,#4a7d12,#a5cf3c);--물행자:linear-gradient(160deg,#1259b8,#4fb0f5);--얼음행자:linear-gradient(160deg,#4a9dbb,#b5ecf7)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 /* html과 body 둘 다 잘라야 한다. body에만 쓰면 밀어서 넘길 때 옆으로 나간 만큼 휴대폰 화면이 축소된다 */
@@ -36,7 +36,7 @@ nav a[aria-current]::after{content:'';position:absolute;inset:auto 15px 0;height
 .find{position:relative;flex:0 1 190px}
 .find input{display:block;width:100%;height:42px;line-height:42px;border:0;border-radius:21px;padding:0 14px 0 42px;color:#fff;font-size:15px;background:var(--pill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8.5' cy='8.5' r='5.5'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") 16px 50%/17px no-repeat}
 .find input::placeholder{color:#fff}.find input::-webkit-search-cancel-button{filter:brightness(0) invert(1)}
-#hits{position:absolute;z-index:9;top:50px;right:0;width:100%;min-width:260px;max-height:360px;overflow:auto;background:var(--bg);color:var(--ink);border-radius:12px;box-shadow:0 10px 30px #0005;padding:6px}
+#hits{position:absolute;z-index:9;top:50px;right:0;width:100%;min-width:260px;max-height:360px;overflow:auto;background:var(--bg);color:var(--ink);border-radius:12px;box-shadow:0 0 0 1px var(--rim),0 10px 30px #0005;padding:6px}
 #hits button{display:flex;gap:12px;align-items:center;width:100%;min-height:52px;border:0;background:none;text-align:left;border-radius:8px;padding:4px 8px}
 #hits button:hover,#hits button:focus{background:var(--panel)}#hits p{padding:12px}
 
@@ -139,7 +139,7 @@ main{padding-block:34px 72px}
 .log.on{background:var(--panel);box-shadow:0 0 0 12px var(--panel);border-radius:4px;border-color:transparent}
 
 /* 캐릭터 창 */
-dialog{border:0;border-radius:18px;padding:0;width:min(560px,calc(100vw - 24px));max-height:88vh;background:var(--bg);color:var(--ink)}
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,calc(100vw - 24px));max-height:88vh;background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--rim)}
 dialog::backdrop{background:#070b24b3}
 #packs:has(~#dlg[open]){visibility:hidden}#packs:has(~#dlg[open])::backdrop{background:none}
 .dh{background-blend-mode:multiply;text-shadow:0 1px 3px #0009;display:grid;grid-template-columns:132px minmax(0,1fr) 44px;gap:18px;align-items:end;color:#fff;padding:18px 16px 0 20px}
@@ -153,7 +153,7 @@ dialog::backdrop{background:#070b24b3}
 .hist{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
 .hist button{min-height:44px;border:0;background:var(--panel);border-radius:10px;padding:4px 13px}.hist button:hover{background:var(--sea);color:#fff}
 .go{display:flex;gap:14px;align-items:center;width:100%;margin-bottom:10px;padding:0 14px 0 0;border:0;border-radius:12px;overflow:hidden;background:var(--panel);text-align:left}.go:hover b{text-decoration:underline}.go .mi{flex:none}.go .art{padding:3px}.go>span{flex:none;width:96px}
-input::placeholder{line-height:inherit;overflow:visible}
+input::placeholder{line-height:inherit;overflow:visible;color:light-dark(#757575,var(--soft))}
 
 @media(min-width:1100px){
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}
