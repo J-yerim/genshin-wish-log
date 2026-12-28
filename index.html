@@ -403,7 +403,7 @@ rerun(){
 },
 boss(){
   return `<h2>주간 보스 재료와 쓰는 캐릭터</h2>
-  <label class="one-find">캐릭터나 보스 이름<input id="find" type="search" placeholder="예: 벤티, 사그라든 화염의 마녀 or 시뇨라" autocomplete="off"></label>
+  <label class="one-find">캐릭터나 보스 이름<input id="find" type="search" placeholder="예: 벤티, 사그라든 화염의 마녀 or 도토레" autocomplete="off"></label>
   <p class="note" id="found" role="status" style="margin-bottom:20px"></p><div class="jump" id="jump">${JUMP.map(i=>`<button data-boss="${i+1}" aria-label="${BOSS_NAMES[i]}로 이동"><span>${art(i,1,1)}</span>${BOSS_SHORT[i]}</button>`).join('')}</div><div id="blist"></div>`;
 },
 roster(){
