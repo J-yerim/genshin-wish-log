@@ -23,7 +23,7 @@
 /* html과 body 둘 다 잘라야 한다. body에만 쓰면 밀어서 넘길 때 옆으로 나간 만큼 휴대폰 화면이 축소된다 */
 html{scroll-padding-top:84px;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:800 16px/1.55 'NanumSquare Neo',system-ui,sans-serif;overflow-x:clip;word-break:keep-all;touch-action:pan-y pinch-zoom;position:relative}
-.side{position:absolute;inset-inline:0;height:100lvh;overflow:clip}.still .meteor{animation:none!important}
+.side{position:absolute;inset-inline:0;height:100lvh;overflow:clip}
 h1,h2,h3{font-family:Hahmlet,serif;line-height:1.15;margin:0;font-weight:700}
 h2{font-size:clamp(27px,3.4vw,38px);text-wrap:balance}h3{font-size:20px}p{margin:0}
 b,strong,small{font-weight:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}
@@ -54,7 +54,7 @@ nav a[aria-current]::after{content:'';position:absolute;inset:auto 15px 0;height
 .meteor{position:absolute;left:-6%;top:66px;width:36%;transform-origin:100% 50%;rotate:13deg;height:3px;border-radius:3px;background:linear-gradient(90deg,#0000,#eab75e88 55%,#fff3d2)}
 .meteor::before{content:'';position:absolute;right:0;top:-7px;width:70%;height:17px;background:linear-gradient(90deg,#0000,#eab75e55);clip-path:polygon(0 50%,100% 0,100% 100%)}
 .meteor::after{content:'';position:absolute;right:-19px;top:-18px;width:39px;height:39px;background:#fff3d2;clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%)}
-@media(prefers-reduced-motion:no-preference){.meteor{animation:fall 1.1s cubic-bezier(.2,.7,.3,1) both}@keyframes fall{from{translate:-70% -170px;opacity:0}}}
+@media(prefers-reduced-motion:no-preference){.meteor{animation:fall 1.1s cubic-bezier(.2,.7,.3,1) both}@keyframes fall{from{translate:-70% -170px;opacity:0}}.still .meteor{animation:none;opacity:0}}
 .hero{position:relative;padding-block:36px 44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px 40px;align-items:end}
 .hero h2{font-size:clamp(30px,4.2vw,50px);margin-bottom:14px}.hero p{color:#dbe3fb}.hero b{color:#fff}
 .wait{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px}
@@ -737,9 +737,10 @@ function openSide(a,dir){
   main.innerHTML=views[v]();box.append(main);document.body.append(box);fill(v);
   side={a,v,dir,box,main};
 }
+// 복각 화면이 다 들어오면 still을 떼어, 들어올 때마다 별똥별이 떨어지게 한다
 function closeSide(){
   if(!side)return;
-  if(side.v==='rerun'){$('main').before($('hero'));$('hero').hidden=!tabs[0].hasAttribute('aria-current')}
+  if(side.v==='rerun'){$('hero').className='';$('main').before($('hero'));$('hero').hidden=!tabs[0].hasAttribute('aria-current')}
   side.box.remove();side=null;
 }
 const sheets=()=>[[$('main'),0],...(side?.v==='rerun'?[]:[[$('hero'),0]]),...(side?[[side.box,side.dir*innerWidth]]:[])];
