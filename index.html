@@ -6,15 +6,23 @@
 <meta name="claude:search" content="원신 캐릭터의 복각 간격, 주간 보스 재료, 캐릭터 목록과 성비, 버전별 기원 기록을 보는 한국어 도감. 캐릭터나 주간 보스를 검색하거나 눌러 복각 이력과 필요한 주보 재료를 한 번에 확인한다. 밤하늘색 첫 화면에 금빛 별똥별이 떨어지고, 등급별 금색·보라색 캐릭터 아이콘을 늘어놓은 모습. 원신 복각표, 기원 로그, Genshin banner history.">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;700&family=Noto+Sans+KR:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;700&display=swap">
+<link rel="preload" as="font" type="font/woff2" href="fonts/neo-800.woff2" crossorigin media="(max-width:600px)">
+<link rel="preload" as="font" type="font/woff2" href="fonts/neo-700.woff2" crossorigin media="(min-width:601px)">
 <style id="css">
-/* 글씨체: 제목과 큰 숫자는 함렛, 나머지는 본고딕(Noto Sans KR). 휴대폰은 700, 넓은 화면은 600 */
+/* 글씨체: 제목과 큰 숫자는 함렛, 나머지는 나눔스퀘어 네오. 휴대폰은 800(ExtraBold), 넓은 화면은 700(Bold).
+   neo-700, neo-800은 사이트에 나오는 글자만 담은 작은 파일이고, 거기 없는 한글을 검색칸에 칠 때만 -rest를 받는다.
+   겹치는 글자는 뒤에 적은 @font-face가 이기므로 작은 파일을 뒤에 둔다 */
+@font-face{font-family:'NanumSquare Neo';font-weight:700;font-display:swap;src:url(fonts/neo-700-rest.woff2) format('woff2'),url(https://cdn.jsdelivr.net/npm/nanumsquareneo@0.0.5/woff2/NanumSquareNeoTTF-cBd.woff2) format('woff2');unicode-range:U+3131-318E,U+AC00-D7A3}
+@font-face{font-family:'NanumSquare Neo';font-weight:800;font-display:swap;src:url(fonts/neo-800-rest.woff2) format('woff2'),url(https://cdn.jsdelivr.net/npm/nanumsquareneo@0.0.5/woff2/NanumSquareNeoTTF-dEb.woff2) format('woff2');unicode-range:U+3131-318E,U+AC00-D7A3}
+@font-face{font-family:'NanumSquare Neo';font-weight:700;font-display:swap;src:url(fonts/neo-700.woff2) format('woff2'),url(https://cdn.jsdelivr.net/npm/nanumsquareneo@0.0.5/woff2/NanumSquareNeoTTF-cBd.woff2) format('woff2');unicode-range:U+20-7E,U+B7,U+D7,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+2192,U+300C-300D,U+AC00-AC01,U+AC04,U+AC10,U+AC19,U+AC1C,U+AC70,U+AC80,U+AC83,U+AC8C,U+ACA8-ACA9,U+ACB0,U+ACB9,U+ACBD,U+ACC4,U+ACE0,U+ACE8,U+ACF3,U+ACFC-ACFD,U+AD00,U+AD11,U+AD6D,U+AD70,U+AD74-AD75,U+ADC0,U+ADF8,U+ADFC,U+AE00,U+AE08-AE09,U+AE30,U+AE34,U+AE38,U+AE4C,U+AE54,U+AED8,U+AF43,U+AF49,U+AFBC,U+B00C,U+B010,U+B044,U+B05D,U+B098,U+B09C,U+B0A0,U+B0A8,U+B0AC,U+B0B4,U+B0B8,U+B108,U+B113,U+B118,U+B123-B124,U+B137,U+B140,U+B178,U+B192-B193,U+B1E8,U+B204,U+B20C,U+B214,U+B220,U+B274,U+B290,U+B294,U+B298,U+B2C8,U+B2CC,U+B2D0,U+B2E4,U+B2E8,U+B2EB-B2EC,U+B2F9,U+B300,U+B31C,U+B354,U+B358,U+B36E,U+B370,U+B374,U+B3C4,U+B3CC,U+B3D9,U+B418,U+B41C,U+B429,U+B450,U+B454,U+B458,U+B461,U+B465,U+B4A4,U+B4DC,U+B4E0,U+B4E4,U+B4F1,U+B514-B515,U+B530-B531,U+B54C,U+B5A4,U+B5A8,U+B625,U+B744,U+B760,U+B77C-B77D,U+B780,U+B78C,U+B791,U+B798,U+B7AB,U+B7EC,U+B7FC,U+B800,U+B808,U+B81B,U+B824-B825,U+B840,U+B85C-B85D,U+B860,U+B864,U+B86C,U+B8CC,U+B8E1,U+B8E8,U+B8EC,U+B958,U+B974,U+B978,U+B97C,U+B984,U+B989,U+B9AC-B9AD,U+B9B0,U+B9B4,U+B9BC,U+B9C8-B9C9,U+B9CC,U+B9CE,U+B9D0,U+B9DE,U+B9E1,U+B9E4,U+B9E8,U+BA38,U+BA3C,U+BA54,U+BA74,U+BA85,U+BA87,U+BAA8-BAA9,U+BAAC,U+BABB,U+BB34,U+BB36,U+BB38,U+BB3B-BB3C,U+BBC0,U+BBF8,U+BC00,U+BC11,U+BC14,U+BC16,U+BC18,U+BC1B-BC1D,U+BC24,U+BC29,U+BC30-BC31,U+BC84,U+BC88,U+BC8C,U+BC95,U+BCA0,U+BCA4,U+BCC4,U+BCF4-BCF5,U+BCF8,U+BCFC,U+BD80-BD81,U+BD88,U+BD99,U+BE0C,U+BE44,U+BE5B,U+BE80,U+BF51,U+C0AC,U+C0B0,U+C0BC,U+C0C1,U+C0C8-C0C9,U+C0E4,U+C11C,U+C120,U+C124,U+C12F,U+C131,U+C138,U+C18C,U+C190,U+C1FC,U+C218,U+C21C,U+C22B,U+C26C,U+C288,U+C2A4,U+C2AC,U+C2B5,U+C2DC-C2DD,U+C2E0,U+C2E4,U+C368,U+C4F0,U+C4F4,U+C528-C529,U+C544,U+C548,U+C54A,U+C54C,U+C558,U+C55E,U+C564,U+C571,U+C57C,U+C580,U+C587,U+C591,U+C5B4,U+C5BC,U+C5C6,U+C5C8,U+C5D0,U+C5D4,U+C5D8,U+C5E0,U+C5EC,U+C5F0,U+C5F4,U+C5FC-C5FD,U+C606,U+C608,U+C624,U+C628,U+C62C,U+C62E,U+C640,U+C654-C655,U+C67C,U+C694,U+C6A9,U+C6B0,U+C6B4,U+C6C0,U+C6CC,U+C6D0,U+C6D4,U+C704,U+C708,U+C720-C721,U+C724,U+C728,U+C73C,U+C740,U+C744,U+C74C,U+C751,U+C758,U+C774,U+C778,U+C77C-C77D,U+C784-C785,U+C788,U+C790-C791,U+C794,U+C798,U+C7A5,U+C7AC,U+C7B0,U+C800-C801,U+C804,U+C808,U+C811,U+C815,U+C81C,U+C838,U+C870,U+C881,U+C885,U+C88C,U+C8E0,U+C8FC,U+C900,U+C904,U+C911,U+C988,U+C9C0-C9C1,U+C9C4,U+C9D0,U+C9D3,U+C9DC,U+C9E7,U+C9F8,U+CABD,U+CC28,U+CC3D-CC3E,U+CC44,U+CC98,U+CCAB,U+CCAD,U+CCB4,U+CCD0,U+CD18,U+CD1D,U+CD5C,U+CD94-CD95,U+CD98,U+CD9C,U+CDB0,U+CDE8,U+CE20,U+CE58,U+CE60,U+CE68,U+CE74,U+CE78,U+CE90,U+CE94,U+CEA1,U+CEE4,U+CF00,U+CF54,U+CF58,U+CF5C,U+CFE0,U+D06C,U+D070,U+D074,U+D07C,U+D0A4,U+D0A8,U+D0C0,U+D0C8,U+D0D0,U+D0D5,U+D0ED,U+D0F8,U+D130,U+D1A0,U+D22C,U+D2B8,U+D2BC,U+D2C0,U+D2C8,U+D2F0,U+D30C,U+D398,U+D3A9,U+D3C9,U+D3EC-D3ED,U+D3F0,U+D45C,U+D478,U+D480,U+D48D,U+D504,U+D50C,U+D53C,U+D544,U+D558-D559,U+D55C,U+D560,U+D568,U+D574,U+D588-D589,U+D5A5,U+D5E4,U+D638,U+D654-D655,U+D658,U+D669,U+D68C-D68D,U+D69F,U+D6C4,U+D734,U+D788,U+D78C}
+@font-face{font-family:'NanumSquare Neo';font-weight:800;font-display:swap;src:url(fonts/neo-800.woff2) format('woff2'),url(https://cdn.jsdelivr.net/npm/nanumsquareneo@0.0.5/woff2/NanumSquareNeoTTF-dEb.woff2) format('woff2');unicode-range:U+20-7E,U+B7,U+D7,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+2192,U+300C-300D,U+AC00-AC01,U+AC04,U+AC10,U+AC19,U+AC1C,U+AC70,U+AC80,U+AC83,U+AC8C,U+ACA8-ACA9,U+ACB0,U+ACB9,U+ACBD,U+ACC4,U+ACE0,U+ACE8,U+ACF3,U+ACFC-ACFD,U+AD00,U+AD11,U+AD6D,U+AD70,U+AD74-AD75,U+ADC0,U+ADF8,U+ADFC,U+AE00,U+AE08-AE09,U+AE30,U+AE34,U+AE38,U+AE4C,U+AE54,U+AED8,U+AF43,U+AF49,U+AFBC,U+B00C,U+B010,U+B044,U+B05D,U+B098,U+B09C,U+B0A0,U+B0A8,U+B0AC,U+B0B4,U+B0B8,U+B108,U+B113,U+B118,U+B123-B124,U+B137,U+B140,U+B178,U+B192-B193,U+B1E8,U+B204,U+B20C,U+B214,U+B220,U+B274,U+B290,U+B294,U+B298,U+B2C8,U+B2CC,U+B2D0,U+B2E4,U+B2E8,U+B2EB-B2EC,U+B2F9,U+B300,U+B31C,U+B354,U+B358,U+B36E,U+B370,U+B374,U+B3C4,U+B3CC,U+B3D9,U+B418,U+B41C,U+B429,U+B450,U+B454,U+B458,U+B461,U+B465,U+B4A4,U+B4DC,U+B4E0,U+B4E4,U+B4F1,U+B514-B515,U+B530-B531,U+B54C,U+B5A4,U+B5A8,U+B625,U+B744,U+B760,U+B77C-B77D,U+B780,U+B78C,U+B791,U+B798,U+B7AB,U+B7EC,U+B7FC,U+B800,U+B808,U+B81B,U+B824-B825,U+B840,U+B85C-B85D,U+B860,U+B864,U+B86C,U+B8CC,U+B8E1,U+B8E8,U+B8EC,U+B958,U+B974,U+B978,U+B97C,U+B984,U+B989,U+B9AC-B9AD,U+B9B0,U+B9B4,U+B9BC,U+B9C8-B9C9,U+B9CC,U+B9CE,U+B9D0,U+B9DE,U+B9E1,U+B9E4,U+B9E8,U+BA38,U+BA3C,U+BA54,U+BA74,U+BA85,U+BA87,U+BAA8-BAA9,U+BAAC,U+BABB,U+BB34,U+BB36,U+BB38,U+BB3B-BB3C,U+BBC0,U+BBF8,U+BC00,U+BC11,U+BC14,U+BC16,U+BC18,U+BC1B-BC1D,U+BC24,U+BC29,U+BC30-BC31,U+BC84,U+BC88,U+BC8C,U+BC95,U+BCA0,U+BCA4,U+BCC4,U+BCF4-BCF5,U+BCF8,U+BCFC,U+BD80-BD81,U+BD88,U+BD99,U+BE0C,U+BE44,U+BE5B,U+BE80,U+BF51,U+C0AC,U+C0B0,U+C0BC,U+C0C1,U+C0C8-C0C9,U+C0E4,U+C11C,U+C120,U+C124,U+C12F,U+C131,U+C138,U+C18C,U+C190,U+C1FC,U+C218,U+C21C,U+C22B,U+C26C,U+C288,U+C2A4,U+C2AC,U+C2B5,U+C2DC-C2DD,U+C2E0,U+C2E4,U+C368,U+C4F0,U+C4F4,U+C528-C529,U+C544,U+C548,U+C54A,U+C54C,U+C558,U+C55E,U+C564,U+C571,U+C57C,U+C580,U+C587,U+C591,U+C5B4,U+C5BC,U+C5C6,U+C5C8,U+C5D0,U+C5D4,U+C5D8,U+C5E0,U+C5EC,U+C5F0,U+C5F4,U+C5FC-C5FD,U+C606,U+C608,U+C624,U+C628,U+C62C,U+C62E,U+C640,U+C654-C655,U+C67C,U+C694,U+C6A9,U+C6B0,U+C6B4,U+C6C0,U+C6CC,U+C6D0,U+C6D4,U+C704,U+C708,U+C720-C721,U+C724,U+C728,U+C73C,U+C740,U+C744,U+C74C,U+C751,U+C758,U+C774,U+C778,U+C77C-C77D,U+C784-C785,U+C788,U+C790-C791,U+C794,U+C798,U+C7A5,U+C7AC,U+C7B0,U+C800-C801,U+C804,U+C808,U+C811,U+C815,U+C81C,U+C838,U+C870,U+C881,U+C885,U+C88C,U+C8E0,U+C8FC,U+C900,U+C904,U+C911,U+C988,U+C9C0-C9C1,U+C9C4,U+C9D0,U+C9D3,U+C9DC,U+C9E7,U+C9F8,U+CABD,U+CC28,U+CC3D-CC3E,U+CC44,U+CC98,U+CCAB,U+CCAD,U+CCB4,U+CCD0,U+CD18,U+CD1D,U+CD5C,U+CD94-CD95,U+CD98,U+CD9C,U+CDB0,U+CDE8,U+CE20,U+CE58,U+CE60,U+CE68,U+CE74,U+CE78,U+CE90,U+CE94,U+CEA1,U+CEE4,U+CF00,U+CF54,U+CF58,U+CF5C,U+CFE0,U+D06C,U+D070,U+D074,U+D07C,U+D0A4,U+D0A8,U+D0C0,U+D0C8,U+D0D0,U+D0D5,U+D0ED,U+D0F8,U+D130,U+D1A0,U+D22C,U+D2B8,U+D2BC,U+D2C0,U+D2C8,U+D2F0,U+D30C,U+D398,U+D3A9,U+D3C9,U+D3EC-D3ED,U+D3F0,U+D45C,U+D478,U+D480,U+D48D,U+D504,U+D50C,U+D53C,U+D544,U+D558-D559,U+D55C,U+D560,U+D568,U+D574,U+D588-D589,U+D5A5,U+D5E4,U+D638,U+D654-D655,U+D658,U+D669,U+D68C-D68D,U+D69F,U+D6C4,U+D734,U+D788,U+D78C}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1230);--ink:light-dark(#161c3a,#eaedfa);--soft:light-dark(#525a7c,#aab3d8);--line:light-dark(#d9ddec,#2f3a70);--rim:light-dark(#0000,#44529a);--panel:light-dark(#eff2fb,#1a2250);--sky:light-dark(#1e2f78,#172254);--sea:light-dark(#2f4fb5,#4264cc);--on:light-dark(#2f4fb5,#6f97f5);--pill:light-dark(#1e2f78,#4264cc);--gold:#eab75e;--hit:light-dark(#c2371f,#ff9a7d);--five:linear-gradient(160deg,#9a6432,#e0a95a);--four:linear-gradient(160deg,#5c5289,#a883c6);--바람행자:linear-gradient(160deg,#1f8f7c,#7fdcc0);--바위행자:linear-gradient(160deg,#a87a0c,#f0c84a);--번개행자:linear-gradient(160deg,#6b35b5,#bf8cf0);--풀행자:linear-gradient(160deg,#4a7d12,#a5cf3c);--물행자:linear-gradient(160deg,#1259b8,#4fb0f5);--얼음행자:linear-gradient(160deg,#4a9dbb,#b5ecf7)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 /* html과 body 둘 다 잘라야 한다. body에만 쓰면 밀어서 넘길 때 옆으로 나간 만큼 휴대폰 화면이 축소된다 */
 html{scroll-padding-top:84px;overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--ink);font:700 16px/1.55 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip;word-break:keep-all;touch-action:pan-y pinch-zoom;position:relative}
+body{margin:0;background:var(--bg);color:var(--ink);font:800 16px/1.55 'NanumSquare Neo',system-ui,sans-serif;overflow-x:clip;word-break:keep-all;touch-action:pan-y pinch-zoom;position:relative}
 .side{position:absolute;inset-inline:0;height:100lvh;overflow:clip}.still .meteor{animation:none!important}
 h1,h2,h3{font-family:Hahmlet,serif;line-height:1.15;margin:0;font-weight:700}
 h2{font-size:clamp(27px,3.4vw,38px);text-wrap:balance}h3{font-size:20px}p{margin:0}
@@ -31,7 +39,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 nav{display:flex;align-self:stretch;margin-right:auto}
 nav a{position:relative;display:grid;place-items:center;flex:none;color:var(--soft);font-size:15px;text-decoration:none;padding:0 15px}
 nav a+a::before{content:'';position:absolute;left:0;top:calc(50% - 8px);width:1px;height:16px;background:light-dark(#b3bad3,#48538a)}
-nav a:hover,nav a[aria-current]{color:var(--ink)}nav a[aria-current]{font-weight:700}
+nav a:hover,nav a[aria-current]{color:var(--ink)}nav a[aria-current]{font-weight:800}
 nav a[aria-current]::after{content:'';position:absolute;inset:auto 15px 0;height:3px;border-radius:3px 3px 0 0;background:var(--on)}
 .find{position:relative;flex:0 1 190px}
 .find input{display:block;width:100%;height:42px;line-height:42px;border:0;border-radius:21px;padding:0 14px 0 42px;color:#fff;font-size:15px;background:var(--pill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8.5' cy='8.5' r='5.5'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") 16px 50%/17px no-repeat}
@@ -95,7 +103,7 @@ main{padding-block:34px 72px}
 .row.one{grid-template-columns:150px minmax(0,1fr)}
 .row.hd{border:0;padding-block:0 8px}
 .v{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px;align-content:start;align-items:center}
-.gap{grid-column:1/-1;font:700 36px/1 Hahmlet,serif}.gap small{font:700 15px 'Noto Sans KR',sans-serif}.old .gap{color:var(--hit)}
+.gap{grid-column:1/-1;font:700 36px/1 Hahmlet,serif}.gap small{font:800 15px 'NanumSquare Neo',sans-serif}.old .gap{color:var(--hit)}
 .v .note{font-size:14px;line-height:1.35}.nat{display:flex;gap:4px;order:-1}.gap{order:-2}.nat .logo{width:36px;height:36px;padding:4px}
 .lab{display:none;font-size:14px;margin-bottom:6px}.t.br{grid-column-start:1}
 
@@ -147,7 +155,7 @@ dialog::backdrop{background:#070b24b3}
 /* 명함이 있으면 위쪽 전체에 깔고, 등급은 맨 아랫줄 색으로 알린다 */
 .dh.card{text-shadow:0 0 2px #000d,0 1px 3px #000c,0 0 8px #0008;background:var(--card) 50%/cover,var(--mini,none) 50%/cover,var(--grade);background-blend-mode:normal;position:relative}
 .dh.card::after{content:'';position:absolute;inset:auto 0 0;height:4px;background:var(--line)}.dh.s5{--grade:var(--five);--line:#e0a95a}.dh.s4{--grade:var(--four);--line:#a883c6}
-.dh.card p{font-weight:700;text-shadow:0 0 2px #000,0 0 3px #000d,0 1px 4px #000c}.dh.card button{background:#0b102699}
+.dh.card p{font-weight:800;text-shadow:0 0 2px #000,0 0 3px #000d,0 1px 4px #000c}.dh.card button{background:#0b102699}
 .dh button{align-self:start;width:44px;height:44px;border:0;border-radius:50%;background:#0004;font-size:22px;color:#fff}
 .db{padding:22px 20px 24px;display:grid;gap:26px}.db h3{margin-bottom:8px}
 .hist{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
@@ -202,9 +210,12 @@ main{padding-block:28px 60px}h2{font-size:clamp(26px,3vw,34px)}.row{padding-bloc
 /* 넓은 화면(PC)의 작은 글씨. 화소가 큰 모니터에서는 13px 굵은 한글의 획이 붙어 보여서 키우고 한 단계 얇게 한다.
    will-change는 Windows가 글자 가장자리에 넣는 주황·파랑 번짐을 없앤다 */
 @media(min-width:601px){
-body,.gap small{font-weight:600}main{will-change:transform}
-.t,.jump button{font-size:15px;letter-spacing:-.035em}.jump button{font-size:clamp(14px,1.17vw,15px)}
+body,.gap small{font-weight:700}main{will-change:transform}
+.t,.jump button{font-size:15px;letter-spacing:-.035em}.jump button{font-size:clamp(14px,1.17vw,15px);letter-spacing:-.06em}
 .note,.v .note,.log .note,.lab,.eras small{font-size:15px}}
+/* 나눔스퀘어 네오는 글자와 숫자가 조금 넓어서 휴대폰의 좁은 칸에서는 자간을 줄인다 */
+@media(max-width:600px){.hero p,.note,.v small{letter-spacing:-.025em}.t,.jump button{letter-spacing:-.045em}.wait>div button{letter-spacing:-.02em}}
+@media(min-width:601px){.v .note{letter-spacing:-.02em}}
 @media(max-width:480px){.one-find input{padding-inline:12px 8px}.one-find input::placeholder{font-size:13px}.chips button{padding:0 11px;font-size:15px}.chips button[aria-pressed=true]::after{inset-inline:9px}.save{padding:0 16px}.bar{gap:10px 18px}.dh{grid-template-columns:104px minmax(0,1fr) 44px;gap:12px;padding-inline:16px 14px}.dh p{font-size:15px;white-space:nowrap}.go{gap:10px}}
 @media(max-width:374px){.dh{grid-template-columns:94px minmax(0,1fr) 44px;gap:10px}.dh h2{font-size:21px}}
 @media(max-width:380px){.top h1{font-size:18px}.top{column-gap:10px}.find{max-width:150px}.find input{font-size:14px;padding-left:34px;background-position:11px 50%}.chips button{padding:0 9px}.wait{grid-template-columns:152px minmax(0,1fr)}.wait .top1{height:152px}.wait>div button{height:35px;gap:5px;padding-right:7px}.wait>div .ic{width:35px}}
@@ -226,7 +237,7 @@ body,.gap small{font-weight:600}main{will-change:transform}
 /* 첫 화면 순위에서 같은 묶음을 모은 줄: 얼굴은 자리에 맞춰 양옆을 잘라 나란히 놓고, 좁은 폭에서는 네 명까지만 보인다 */
 .wait>div .grp{--pr:18px;display:flex;align-items:center;gap:12px;overflow:hidden;border-radius:10px;padding-right:var(--pr);color:#fff;font-size:16px;line-height:1.2;text-shadow:0 1px 3px #0008;background:linear-gradient(90deg,#9a6432,#d39a4c)}
 .grp>div{flex:0 1 auto;min-width:0;display:flex;align-self:stretch}.wait .grp>div button{flex:0 1 46px;min-width:26px;display:flex;justify-content:center;gap:0;padding:0;border-radius:0;background:none}.grp>div button+button{box-shadow:-1px 0 #fff5}
-.grp>span{flex:1 0 5.6em;word-break:keep-all}.wait>div .grp>span{display:block}.wait>div .grp .pk{display:inline-flex;margin:0;vertical-align:-2px}
+.grp>span{letter-spacing:-.03em;flex:1 0 5.6em;word-break:keep-all}.wait>div .grp>span{display:block}.wait>div .grp .pk{display:inline-flex;margin:0;vertical-align:-2px}
 .grp{cursor:pointer}.grp:hover{filter:brightness(1.1)}.wait .grp .num{flex:none;align-self:stretch;padding:0 var(--pr) 0 12px;margin:0 calc(0px - var(--pr)) 0 -12px;background:none;border-radius:0 10px 10px 0}
 .pt{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:4px 12px}.pt h2{font-size:26px}.pt p{grid-column:1/-1}.pt button{width:44px;height:44px;border:0;border-radius:50%;background:var(--panel);font-size:24px;line-height:1}
 .pack-box .tiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 8px}.pack-box .save{justify-self:stretch;min-height:48px}
@@ -506,17 +517,17 @@ async function picture(src){
 const faces=async a=>Object.fromEntries(await Promise.all([...new Set(a)].filter(n=>face(n)>=0).map(async n=>[n,await picture(`chars/${face(n)}.webp`)])));
 async function drawRerun(){
   const {ks,vs,cell,br}=rerunList(), W=1080, P=48, X=258, T=112, G=20, COLS=6;
-  const NG="'Noto Sans KR',system-ui,sans-serif", HM='Hahmlet,serif', INK='#161c3a', SOFT='#525a7c';
+  const NG="'NanumSquare Neo',system-ui,sans-serif", HM='Hahmlet,serif', INK='#161c3a', SOFT='#525a7c';
   const rows=vs.map(v=>({v,groups:ks.map(k=>({k,a:cell(v,k)})).filter(g=>g.a.length)}));
   const names=[...new Set(vs.flatMap(v=>(LANDS[v[0]]??[]).map(l=>l[1])))];
   const text=[...new Set($('main').textContent+'원신 복각 정리버전 기준마지막 기원 이후 지난·숫자는 총 횟수0123456789.')].join('');
   const [heads,...logos]=await Promise.all([faces(rows.flatMap(r=>r.groups.flatMap(g=>g.a.map(x=>x.n)))),...names.map(n=>picture(`nation/${n}.webp`)),
-    ...[`700 20px ${NG}`,`700 50px ${HM}`].map(f=>document.fonts.load(f,text).catch(()=>{}))]);
+    ...[`800 20px ${NG}`,`700 50px ${HM}`].map(f=>document.fonts.load(f,text).catch(()=>{}))]);
   const logo=Object.fromEntries(names.map((n,i)=>[n,logos[i]]));
   const cv=document.createElement('canvas'), c=cv.getContext('2d');
   const put=(s,x,y,font,color,align='left')=>{c.font=font;c.fillStyle=color;c.textAlign=align;c.fillText(s,x,y);return c.measureText(s).width};
   // 이름은 띄어쓰기에서만 줄을 바꾼다
-  const lines=n=>{c.font=`700 20px ${NG}`;const o=[];for(const w of n.split(' ')){const s=o.length?o.at(-1)+' '+w:w;if(o.length&&c.measureText(s).width<=T)o[o.length-1]=s;else o.push(w)}return o};
+  const lines=n=>{c.font=`800 20px ${NG}`;const o=[];for(const w of n.split(' ')){const s=o.length?o.at(-1)+' '+w:w;if(o.length&&c.measureText(s).width<=T)o[o.length-1]=s;else o.push(w)}return o};
   const LAB=ks.length>1?36:0, LH=25, HEAD=178;
   // 높이를 먼저 잰다
   for(const r of rows){
@@ -531,7 +542,7 @@ async function drawRerun(){
   c.fillStyle='#fff';c.fillRect(0,0,W,cv.height);
   c.fillStyle='#1e2f78';c.fillRect(0,0,W,HEAD-18);
   put('원신 복각 정리',P,76,`700 48px ${HM}`,'#fff');
-  put(`${VERS[now]} 버전 기준 · ${S.kind==='all'?'전체':ks[0][1]} · 숫자는 총 기원 횟수`,P,122,`700 23px ${NG}`,'#c9d3f5');
+  put(`${VERS[now]} 버전 기준 · ${S.kind==='all'?'전체':ks[0][1]} · 숫자는 총 기원 횟수`,P,122,`800 23px ${NG}`,'#c9d3f5');
   const glyph=(id,x,y,k)=>{c.save();c.translate(x,y);c.scale(k,k);c.fillStyle='#fff';c.fill(new Path2D($(id).getAttribute('d')));c.restore()};
   const grad=(x,y,a,b)=>{const g=c.createLinearGradient(x+T*.3,y,x+T*.7,y+T);g.addColorStop(0,a);g.addColorStop(1,b);return g};
   const tileAt=(ch,x,y,v,mark)=>{
@@ -549,14 +560,14 @@ async function drawRerun(){
       c.lineWidth=1.6;c.strokeStyle='#fffc';c.stroke();glyph('pk',x+8.1,y+(mh-gh)/2,q);
     }
     c.restore();
-    lines(ch.n).forEach((l,j)=>put(l,x+T/2,y+T+28+j*LH,`700 20px ${NG}`,INK,'center'));
+    lines(ch.n).forEach((l,j)=>put(l,x+T/2,y+T+28+j*LH,`800 20px ${NG}`,INK,'center'));
   };
   let y=HEAD;
   rows.forEach((r,ri)=>{
     if(ri){c.fillStyle='#d9ddec';c.fillRect(P,y,W-P*2,2)}
     const top=y+20, hot=ago(r.v)>=13?'#c2371f':INK;
-    const w=put(String(ago(r.v)),P,top+42,`700 52px ${HM}`,hot);put('버전',P+w+8,top+42,`700 21px ${NG}`,hot);
-    put(r.v,P,top+76,`700 21px ${NG}`,SOFT);if(DATES[r.v])put(DATES[r.v],P,top+104,`700 21px ${NG}`,SOFT);
+    const w=put(String(ago(r.v)),P,top+42,`700 52px ${HM}`,hot);put('버전',P+w+8,top+42,`800 21px ${NG}`,hot);
+    put(r.v,P,top+76,`800 21px ${NG}`,SOFT);if(DATES[r.v])put(DATES[r.v],P,top+104,`800 21px ${NG}`,SOFT);
     (LANDS[r.v[0]]??[]).forEach((l,j)=>{
       const R=27, cx=X-26-R, cy=top+25+j*60;
       c.beginPath();c.arc(cx,cy,R,0,7);c.fillStyle=l[3]??PACK_COLOR[l[0]];c.fill();
@@ -564,7 +575,7 @@ async function drawRerun(){
     });
     let gy=top;
     for(const g of r.groups){
-      if(LAB)put(g.k[1],X,gy+20,`700 21px ${NG}`,INK);
+      if(LAB)put(g.k[1],X,gy+20,`800 21px ${NG}`,INK);
       gy+=LAB;
       for(const l of g.lines){l.part.forEach((ch,i)=>tileAt(ch,X+i*(T+G),gy,r.v,marked(ch,g.k)));gy+=l.h}
     }
@@ -591,10 +602,10 @@ async function drawWide(){
 // PC 모양의 목록을 놓인 자리 그대로 옮겨 그린다. 배치를 따로 계산하지 않으므로 화면이 바뀌면 사진도 따라 바뀐다.
 // 색은 늘 밝은 화면의 색을 쓴다. area: 휴대폰 브라우저가 그릴 수 있는 사진 크기의 한도(화소 수)
 async function drawList(main,area=1/0){
-  const NG="'Noto Sans KR',system-ui,sans-serif", INK='#161c3a', SOFT='#525a7c', PAD=44, HEAD=112;
+  const NG="'NanumSquare Neo',system-ui,sans-serif", INK='#161c3a', SOFT='#525a7c', PAD=44, HEAD=112;
   const logos=[...new Set([...main.querySelectorAll('.nat img')].map(i=>i.getAttribute('src')))];
   const [heads,...pics]=await Promise.all([faces([...main.querySelectorAll('.row .t')].map(t=>t.dataset.c)),...logos.map(picture),document.fonts.ready,
-    ...[`600 17px ${NG}`,'700 34px Hahmlet'].map(f=>document.fonts.load(f,main.textContent+'원신 복각 정리버전 기준전체한정성묶음·귀환 기원숫자는 총 횟수0123456789.').catch(()=>{}))]);
+    ...[`700 17px ${NG}`,'700 34px Hahmlet'].map(f=>document.fonts.load(f,main.textContent+'원신 복각 정리버전 기준전체한정성묶음·귀환 기원숫자는 총 횟수0123456789.').catch(()=>{}))]);
   const rows=[...main.querySelectorAll('.row')].filter(r=>r.offsetWidth), box=rows.map(r=>r.getBoundingClientRect());
   const L=Math.min(...box.map(b=>b.left)), R=Math.max(...box.map(b=>b.right)), top=box[0].top, end=Math.max(...box.map(b=>b.bottom));
   const W=Math.ceil(R-L+PAD*2), H=Math.ceil(HEAD+20+end-top+16), k=Math.min(2,16000/H,Math.sqrt(area/W/H));
@@ -603,7 +614,7 @@ async function drawList(main,area=1/0){
   c.fillStyle='#fff';c.fillRect(0,0,W,H);c.fillStyle='#1e2f78';c.fillRect(0,0,W,HEAD);
   const put=(s,y,font,color)=>{c.font=font;c.fillStyle=color;c.fillText(s,PAD,y)};
   put('원신 복각 정리',54,'700 34px Hahmlet,serif','#fff');
-  put(`${VERS[now]} 버전 기준 · ${S.kind==='all'?'전체':kinds.find(x=>x[0]===S.kind)[1]} · 숫자는 총 기원 횟수`,86,`600 17px ${NG}`,'#c9d3f5');
+  put(`${VERS[now]} 버전 기준 · ${S.kind==='all'?'전체':kinds.find(x=>x[0]===S.kind)[1]} · 숫자는 총 기원 횟수`,86,`700 17px ${NG}`,'#c9d3f5');
   const at=e=>{const b=e.getBoundingClientRect();return {x:b.left-L+PAD,y:b.top-top+HEAD+20,w:b.width,h:b.height}};
   const shape=(e,b)=>{const s=getComputedStyle(e);c.beginPath();c.roundRect(b.x,b.y,b.w,b.h,[s.borderTopLeftRadius,s.borderTopRightRadius,s.borderBottomRightRadius,s.borderBottomLeftRadius].map(r=>r.endsWith('%')?b.w/2:parseFloat(r)))};
   // 배지 글자와 숫자는 화면과 같은 모양(path)으로 채운다

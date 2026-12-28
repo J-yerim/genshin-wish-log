@@ -1,7 +1,7 @@
 {
   "headers": [
     {
-      "source": "/:dir(cards|chars|bosses|mats|nation)/:file(\\w+\\.webp)",
+      "source": "/:dir(cards|chars|bosses|mats|nation|fonts)/:file([\\w-]+\\.\\w+)",
       "headers": [
         {
           "key": "Cache-Control",
