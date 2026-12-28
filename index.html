@@ -211,11 +211,12 @@ main{padding-block:28px 60px}h2{font-size:clamp(26px,3vw,34px)}.row{padding-bloc
    will-change는 Windows가 글자 가장자리에 넣는 주황·파랑 번짐을 없앤다 */
 @media(min-width:601px){
 body,.gap small{font-weight:700}main{will-change:transform}
-.t,.jump button{font-size:15px;letter-spacing:-.035em}.jump button{font-size:clamp(14px,1.17vw,15px);letter-spacing:-.06em}
+.t,.jump button{font-size:15px;letter-spacing:-.035em}.jump button{font-size:clamp(14px,1.17vw,15px)}
 .note,.v .note,.log .note,.lab,.eras small{font-size:15px}}
 /* 나눔스퀘어 네오는 글자와 숫자가 조금 넓어서 휴대폰의 좁은 칸에서는 자간을 줄인다 */
 @media(max-width:600px){.hero p,.note,.v small{letter-spacing:-.025em}.t,.jump button{letter-spacing:-.045em}.wait>div button{letter-spacing:-.02em}}
 @media(min-width:601px){.v .note{letter-spacing:-.02em}}
+@media(min-width:1101px){.jump button{letter-spacing:-.06em}}/* 보스 열다섯이 한 줄에 놓이는 폭 */
 @media(max-width:480px){.one-find input{padding-inline:12px 8px}.one-find input::placeholder{font-size:13px}.chips button{padding:0 11px;font-size:15px}.chips button[aria-pressed=true]::after{inset-inline:9px}.save{padding:0 16px}.bar{gap:10px 18px}.dh{grid-template-columns:104px minmax(0,1fr) 44px;gap:12px;padding-inline:16px 14px}.dh p{font-size:15px;white-space:nowrap}.go{gap:10px}}
 @media(max-width:374px){.dh{grid-template-columns:94px minmax(0,1fr) 44px;gap:10px}.dh h2{font-size:21px}}
 @media(max-width:380px){.top h1{font-size:18px}.top{column-gap:10px}.find{max-width:150px}.find input{font-size:14px;padding-left:34px;background-position:11px 50%}.chips button{padding:0 9px}.wait{grid-template-columns:152px minmax(0,1fr)}.wait .top1{height:152px}.wait>div button{height:35px;gap:5px;padding-right:7px}.wait>div .ic{width:35px}}
