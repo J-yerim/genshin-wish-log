@@ -180,7 +180,7 @@ html{scroll-padding-top:64px}}
 @media(max-width:600px){
 main{padding-block:28px 56px}
 .row,.row.one{grid-template-columns:minmax(0,1fr);gap:12px}.row.hd{display:none}
-.v{display:flex;align-items:baseline;gap:12px}.v .gap,.v .nat{order:0}.v .note br{display:none}.v .nat{margin-left:auto;align-self:center}.v .nat .logo{width:32px;height:32px;padding:3px}
+.v{display:flex;align-items:baseline;gap:12px}.v .gap,.v .nat{order:0}.v .note br{display:none}.v .note span{margin-left:5px}.v .nat{margin-left:auto;align-self:center}.v .nat .logo{width:32px;height:32px;padding:3px}
 .lab{display:block}.one .lab{display:none}.none{display:none}
 .tiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 7px}
 .who{flex-direction:row}.who .art{flex:0 0 132px;padding:6px}.who h3{flex:1;justify-items:start;text-align:left;font-size:20px;padding:12px 16px;height:auto}
@@ -397,7 +397,7 @@ rerun(){
   <div class="bar">${chips('kind',[['all','전체'],...kinds])}${chips('order',[['old','오래된 순'],['new','최근 순']])}<button class="save" id="shot">사진으로 저장</button></div>
   ${key([[numKey(5),'지금까지 기원에 나온 횟수 (묶음·귀환 포함)']])}
   ${one?'<div class="two">':`<div class="row hd"><span>경과</span>${ks.map(k=>`<span>${k[1]}</span>`).join('')}</div><div>`}`+
-  vs.map(v=>`<section class="row${one}${ago(v)>=13?' old':''}"><div class="v"><div class="gap">${ago(v)}<small> 버전</small></div><div class="note">${v}${DATES[v]?`<br> ${DATES[v]}`:''}</div><div class="nat">${(LANDS[v[0]]??[]).map(logo).join('')}</div></div>${ks.map(k=>{
+  vs.map(v=>`<section class="row${one}${ago(v)>=13?' old':''}"><div class="v"><div class="gap">${ago(v)}<small> 버전</small></div><div class="note">${v}${DATES[v]?`<br> <span>${DATES[v]}</span>`:''}</div><div class="nat">${(LANDS[v[0]]??[]).map(logo).join('')}</div></div>${ks.map(k=>{
     const a=cell(v,k);
     return `<div class="${a.length?'':'none'}"><div class="lab">${k[1]}</div><div class="tiles">${a.map((c,i)=>tile(c.n,c.runs.length,marked(c,k)&&v,br(a,i,k))).join('')}</div></div>`}).join('')}</section>`).join('')+'</div>';
 },
