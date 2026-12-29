@@ -554,7 +554,7 @@ async function drawRerun(){
   c.fillStyle='#fff';c.fillRect(0,0,W,cv.height);
   c.fillStyle='#1e2f78';c.fillRect(0,0,W,HEAD-18);
   put('원신 복각 정리',P,76,`700 48px ${HM}`,'#fff');
-  putSite(c,W-P,60,22);
+  putSite(c,W-P,122,22);
   put(`${VERS[now]} 버전 기준 · ${S.kind==='all'?'전체':ks[0][1]} · 숫자는 총 기원 횟수`,P,122,`800 23px ${NG}`,'#c9d3f5');
   const glyph=(id,x,y,k)=>{c.save();c.translate(x,y);c.scale(k,k);c.fillStyle='#fff';c.fill(new Path2D($(id).getAttribute('d')));c.restore()};
   const grad=(x,y,a,b)=>{const g=c.createLinearGradient(x+T*.3,y,x+T*.7,y+T);g.addColorStop(0,a);g.addColorStop(1,b);return g};
@@ -627,7 +627,7 @@ async function drawList(main,area=1/0){
   c.fillStyle='#fff';c.fillRect(0,0,W,H);c.fillStyle='#1e2f78';c.fillRect(0,0,W,HEAD);
   const put=(s,y,font,color)=>{c.font=font;c.fillStyle=color;c.fillText(s,PAD,y)};
   put('원신 복각 정리',54,'700 34px Hahmlet,serif','#fff');
-  putSite(c,W-PAD,42,16);
+  putSite(c,W-PAD,86,16);
   put(`${VERS[now]} 버전 기준 · ${S.kind==='all'?'전체':kinds.find(x=>x[0]===S.kind)[1]} · 숫자는 총 기원 횟수`,86,`700 17px ${NG}`,'#c9d3f5');
   const at=e=>{const b=e.getBoundingClientRect();return {x:b.left-L+PAD,y:b.top-top+HEAD+20,w:b.width,h:b.height}};
   const shape=(e,b)=>{const s=getComputedStyle(e);c.beginPath();c.roundRect(b.x,b.y,b.w,b.h,[s.borderTopLeftRadius,s.borderTopRightRadius,s.borderBottomRightRadius,s.borderBottomLeftRadius].map(r=>r.endsWith('%')?b.w/2:parseFloat(r)))};
