@@ -524,9 +524,9 @@ async function picture(src){
   catch{const i=new Image();i.src=src;await i.decode();return i}
 }
 const faces=async a=>Object.fromEntries(await Promise.all([...new Set(a)].filter(n=>face(n)>=0).map(async n=>[n,await picture(`chars/${face(n)}.webp`)])));
-// 저장하는 사진의 오른쪽 위에 연하게 적는 사이트 주소
+// 저장하는 사진의 상단에 연하게 적는 사이트 주소. 마지막 글자의 오른쪽 끝을 가장 오른쪽 캐릭터 그림의 끝(x)에 맞춘다
 const SITE='genshin-wish-log.vercel.app', LINK="'Neo Link','NanumSquare Neo',system-ui,sans-serif";
-function putSite(c,x,y,size){c.save();c.font=`400 ${size}px ${LINK}`;c.fillStyle='#ffffff8c';c.textAlign='right';c.fillText(SITE,x,y);c.restore()}
+function putSite(c,x,y,size){c.save();c.font=`400 ${size}px ${LINK}`;c.fillStyle='#ffffff8c';c.textAlign='right';c.fillText(SITE,x-c.measureText(SITE).actualBoundingBoxRight,y);c.restore()}
 async function drawRerun(){
   const {ks,vs,cell,br}=rerunList(), W=1080, P=48, X=258, T=112, G=20, COLS=6;
   const NG="'NanumSquare Neo',system-ui,sans-serif", HM='Hahmlet,serif', INK='#161c3a', SOFT='#525a7c';
@@ -554,7 +554,7 @@ async function drawRerun(){
   c.fillStyle='#fff';c.fillRect(0,0,W,cv.height);
   c.fillStyle='#1e2f78';c.fillRect(0,0,W,HEAD-18);
   put('원신 복각 정리',P,76,`700 48px ${HM}`,'#fff');
-  putSite(c,W-P,122,22);
+  putSite(c,X-G+(T+G)*Math.max(...rows.flatMap(r=>r.groups.flatMap(g=>g.lines.map(l=>l.part.length)))),122,22);
   put(`${VERS[now]} 버전 기준 · ${S.kind==='all'?'전체':ks[0][1]} · 숫자는 총 기원 횟수`,P,122,`800 23px ${NG}`,'#c9d3f5');
   const glyph=(id,x,y,k)=>{c.save();c.translate(x,y);c.scale(k,k);c.fillStyle='#fff';c.fill(new Path2D($(id).getAttribute('d')));c.restore()};
   const grad=(x,y,a,b)=>{const g=c.createLinearGradient(x+T*.3,y,x+T*.7,y+T);g.addColorStop(0,a);g.addColorStop(1,b);return g};
@@ -627,9 +627,9 @@ async function drawList(main,area=1/0){
   c.fillStyle='#fff';c.fillRect(0,0,W,H);c.fillStyle='#1e2f78';c.fillRect(0,0,W,HEAD);
   const put=(s,y,font,color)=>{c.font=font;c.fillStyle=color;c.fillText(s,PAD,y)};
   put('원신 복각 정리',54,'700 34px Hahmlet,serif','#fff');
-  putSite(c,W-PAD,86,16);
   put(`${VERS[now]} 버전 기준 · ${S.kind==='all'?'전체':kinds.find(x=>x[0]===S.kind)[1]} · 숫자는 총 기원 횟수`,86,`700 17px ${NG}`,'#c9d3f5');
   const at=e=>{const b=e.getBoundingClientRect();return {x:b.left-L+PAD,y:b.top-top+HEAD+20,w:b.width,h:b.height}};
+  putSite(c,Math.max(...[...main.querySelectorAll('.row .t')].map(t=>{const b=at(t.firstElementChild);return b.x+b.w})),86,16);
   const shape=(e,b)=>{const s=getComputedStyle(e);c.beginPath();c.roundRect(b.x,b.y,b.w,b.h,[s.borderTopLeftRadius,s.borderTopRightRadius,s.borderBottomRightRadius,s.borderBottomLeftRadius].map(r=>r.endsWith('%')?b.w/2:parseFloat(r)))};
   // 배지 글자와 숫자는 화면과 같은 모양(path)으로 채운다
   const glyphs=svg=>{
