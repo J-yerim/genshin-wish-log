@@ -68,6 +68,8 @@ main{padding-block:34px 72px;min-height:calc(100svh - 157px)}/* 내용이 짧아
 @media(max-width:860px){main{min-height:calc(100svh - 190px)}}
 /* 맨 밑 문구만 쓰는 얇은 글씨. 이 문구의 글자만 담은 파일이라 문구를 바꾸면 파일도 다시 만들어야 한다 */
 @font-face{font-family:'Neo Foot';font-display:swap;src:url(fonts/neo-400-foot.woff2) format('woff2')}
+/* 저장하는 사진 오른쪽 위의 사이트 주소(SITE)에 쓰는 글자만 담은 파일. 주소가 바뀌면 다시 만들어야 한다 */
+@font-face{font-family:'Neo Link';font-display:swap;src:url(fonts/neo-400-link.woff2) format('woff2')}
 footer{border-top:1px solid var(--line);color:var(--soft);font:400 12px/1.6 'Neo Foot','NanumSquare Neo',system-ui,sans-serif;text-align:center;text-wrap:balance}footer .in{padding-block:20px 24px}
 @media(max-width:600px){footer{font-size:11px;letter-spacing:-.03em}}/* 휴대폰에서도 두 줄에 들어가게 */
 .bar{display:flex;flex-wrap:wrap;gap:10px 32px;align-items:center;margin-block:18px 16px}
@@ -522,6 +524,9 @@ async function picture(src){
   catch{const i=new Image();i.src=src;await i.decode();return i}
 }
 const faces=async a=>Object.fromEntries(await Promise.all([...new Set(a)].filter(n=>face(n)>=0).map(async n=>[n,await picture(`chars/${face(n)}.webp`)])));
+// 저장하는 사진의 오른쪽 위에 연하게 적는 사이트 주소
+const SITE='genshin-wish-log.vercel.app', LINK="'Neo Link','NanumSquare Neo',system-ui,sans-serif";
+function putSite(c,x,y,size){c.save();c.font=`400 ${size}px ${LINK}`;c.fillStyle='#ffffff8c';c.textAlign='right';c.fillText(SITE,x,y);c.restore()}
 async function drawRerun(){
   const {ks,vs,cell,br}=rerunList(), W=1080, P=48, X=258, T=112, G=20, COLS=6;
   const NG="'NanumSquare Neo',system-ui,sans-serif", HM='Hahmlet,serif', INK='#161c3a', SOFT='#525a7c';
@@ -529,7 +534,7 @@ async function drawRerun(){
   const names=[...new Set(vs.flatMap(v=>(LANDS[v[0]]??[]).map(l=>l[1])))];
   const text=[...new Set($('main').textContent+'원신 복각 정리버전 기준마지막 기원 이후 지난·숫자는 총 횟수0123456789.')].join('');
   const [heads,...logos]=await Promise.all([faces(rows.flatMap(r=>r.groups.flatMap(g=>g.a.map(x=>x.n)))),...names.map(n=>picture(`nation/${n}.webp`)),
-    ...[`800 20px ${NG}`,`700 50px ${HM}`].map(f=>document.fonts.load(f,text).catch(()=>{}))]);
+    document.fonts.load(`400 22px ${LINK}`,SITE).catch(()=>{}),...[`800 20px ${NG}`,`700 50px ${HM}`].map(f=>document.fonts.load(f,text).catch(()=>{}))]);
   const logo=Object.fromEntries(names.map((n,i)=>[n,logos[i]]));
   const cv=document.createElement('canvas'), c=cv.getContext('2d');
   const put=(s,x,y,font,color,align='left')=>{c.font=font;c.fillStyle=color;c.textAlign=align;c.fillText(s,x,y);return c.measureText(s).width};
@@ -549,6 +554,7 @@ async function drawRerun(){
   c.fillStyle='#fff';c.fillRect(0,0,W,cv.height);
   c.fillStyle='#1e2f78';c.fillRect(0,0,W,HEAD-18);
   put('원신 복각 정리',P,76,`700 48px ${HM}`,'#fff');
+  putSite(c,W-P,60,22);
   put(`${VERS[now]} 버전 기준 · ${S.kind==='all'?'전체':ks[0][1]} · 숫자는 총 기원 횟수`,P,122,`800 23px ${NG}`,'#c9d3f5');
   const glyph=(id,x,y,k)=>{c.save();c.translate(x,y);c.scale(k,k);c.fillStyle='#fff';c.fill(new Path2D($(id).getAttribute('d')));c.restore()};
   const grad=(x,y,a,b)=>{const g=c.createLinearGradient(x+T*.3,y,x+T*.7,y+T);g.addColorStop(0,a);g.addColorStop(1,b);return g};
@@ -611,7 +617,7 @@ async function drawWide(){
 async function drawList(main,area=1/0){
   const NG="'NanumSquare Neo',system-ui,sans-serif", INK='#161c3a', SOFT='#525a7c', PAD=44, HEAD=112;
   const logos=[...new Set([...main.querySelectorAll('.nat img')].map(i=>i.getAttribute('src')))];
-  const [heads,...pics]=await Promise.all([faces([...main.querySelectorAll('.row .t')].map(t=>t.dataset.c)),...logos.map(picture),document.fonts.ready,
+  const [heads,...pics]=await Promise.all([faces([...main.querySelectorAll('.row .t')].map(t=>t.dataset.c)),...logos.map(picture),document.fonts.ready,document.fonts.load(`400 16px ${LINK}`,SITE).catch(()=>{}),
     ...[`700 17px ${NG}`,'700 34px Hahmlet'].map(f=>document.fonts.load(f,main.textContent+'원신 복각 정리버전 기준전체한정성묶음·귀환 기원숫자는 총 횟수0123456789.').catch(()=>{}))]);
   const rows=[...main.querySelectorAll('.row')].filter(r=>r.offsetWidth), box=rows.map(r=>r.getBoundingClientRect());
   const L=Math.min(...box.map(b=>b.left)), R=Math.max(...box.map(b=>b.right)), top=box[0].top, end=Math.max(...box.map(b=>b.bottom));
@@ -621,6 +627,7 @@ async function drawList(main,area=1/0){
   c.fillStyle='#fff';c.fillRect(0,0,W,H);c.fillStyle='#1e2f78';c.fillRect(0,0,W,HEAD);
   const put=(s,y,font,color)=>{c.font=font;c.fillStyle=color;c.fillText(s,PAD,y)};
   put('원신 복각 정리',54,'700 34px Hahmlet,serif','#fff');
+  putSite(c,W-PAD,42,16);
   put(`${VERS[now]} 버전 기준 · ${S.kind==='all'?'전체':kinds.find(x=>x[0]===S.kind)[1]} · 숫자는 총 기원 횟수`,86,`700 17px ${NG}`,'#c9d3f5');
   const at=e=>{const b=e.getBoundingClientRect();return {x:b.left-L+PAD,y:b.top-top+HEAD+20,w:b.width,h:b.height}};
   const shape=(e,b)=>{const s=getComputedStyle(e);c.beginPath();c.roundRect(b.x,b.y,b.w,b.h,[s.borderTopLeftRadius,s.borderTopRightRadius,s.borderBottomRightRadius,s.borderBottomLeftRadius].map(r=>r.endsWith('%')?b.w/2:parseFloat(r)))};
