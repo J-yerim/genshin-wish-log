@@ -64,14 +64,15 @@ nav a[aria-current]::after{content:'';position:absolute;inset:auto 15px 0;height
 .wait button:hover{filter:brightness(1.1)}
 .wait .top1{position:relative;background:var(--five);border-radius:14px;height:290px;box-shadow:0 0 0 2px #f6d79a,0 0 44px #eab75e66}.top1>span:last-child{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:baseline;padding:44px 16px 12px;background:linear-gradient(transparent,#1d0f04d9);font-size:22px}.top1 strong{font-size:44px!important}
 
-main{padding-block:34px 72px;min-height:calc(100svh - 157px)}/* 내용이 짧아도 맨 밑 문구가 화면 아래에 붙는다 */
-@media(max-width:860px){main{min-height:calc(100svh - 190px)}}
+main{padding-block:34px 72px;min-height:calc(100svh - 176px)}/* 내용이 짧아도 맨 밑 문구가 화면 아래에 붙는다 */
+@media(max-width:860px){main{min-height:calc(100svh - 208px)}}
 /* 맨 밑 문구만 쓰는 얇은 글씨. 이 문구의 글자만 담은 파일이라 문구를 바꾸면 파일도 다시 만들어야 한다 */
-@font-face{font-family:'Neo Foot';font-display:swap;src:url(fonts/neo-400-foot.woff2) format('woff2')}
+@font-face{font-family:'Neo Foot';font-display:swap;src:url(fonts/neo-400-foot2.woff2) format('woff2')}
 /* 저장하는 사진 오른쪽 위의 사이트 주소(SITE)에 쓰는 글자만 담은 파일. 주소가 바뀌면 다시 만들어야 한다 */
 @font-face{font-family:'Neo Link';font-display:swap;src:url(fonts/neo-400-link.woff2) format('woff2')}
 footer{border-top:1px solid var(--line);color:var(--soft);font:400 12px/1.6 'Neo Foot','NanumSquare Neo',system-ui,sans-serif;text-align:center;text-wrap:balance}footer .in{padding-block:20px 24px}
-@media(max-width:600px){footer{font-size:11px;letter-spacing:-.03em}}/* 휴대폰에서도 두 줄에 들어가게 */
+footer a{color:inherit;text-underline-offset:3px;padding:8px 6px;margin:-8px -6px}footer a:hover{color:var(--ink)}/* 여백은 손가락으로 누르기 쉽게 */
+@media(max-width:600px){footer{font-size:11px;letter-spacing:-.03em}}/* 휴대폰에서도 문장마다 한 줄에 들어가게 */
 .bar{display:flex;flex-wrap:wrap;gap:10px 32px;align-items:center;margin-block:18px 16px}
 /* 하나만 고르는 단추 묶음. 상단바 메뉴처럼 짧은 세로선으로 나누고, 고른 것은 파란 밑줄로 표시한다 */
 .chips{display:inline-flex;border-bottom:1px solid var(--line)}
@@ -265,7 +266,7 @@ body,.gap small{font-weight:700}main{will-change:transform}
 </header>
 <div id="hero"></div>
 <main class="in" id="main"></main>
-<footer id="foot"><div class="in"><p>팬이 만든 비상업적 사이트입니다.</p><p>게임 이미지와 명칭의 권리는 COGNOSPHERE(HoYoverse)에 있습니다.</p></div></footer>
+<footer id="foot"><div class="in"><p>팬이 만든 비상업적 사이트입니다.</p><p>게임 이미지와 명칭의 권리는 COGNOSPHERE(HoYoverse)에 있습니다.</p><p>문제 사항 및 틀린 정보 <a href="https://github.com/J-yerim/genshin-wish-log/issues" target="_blank" rel="noopener">제보해주세요</a>.</p></div></footer>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- 배지 글자(나눔고딕 ExtraBold, NEW는 함렛)는 기기마다 줄 높이가 달라 치우치므로 윤곽선으로 그린다 -->
 <defs><path id="d0" d="M25.8 79.6Q19.1 79.6 14.2 76.8Q9.3 73.9 6.2 68.7Q3 63.5 1.5 56.1Q0 48.8 0 39.8Q0 35.8 0.4 31.3Q0.8 26.8 1.9 22.4Q2.9 18 4.8 14Q6.6 9.9 9.4 6.8Q12.3 3.7 16.4 1.9Q20.4 0 25.8 0Q31.2 0 35.2 1.9Q39.2 3.7 42.1 6.8Q44.9 9.9 46.7 14Q48.5 18 49.6 22.4Q50.6 26.9 51 31.4Q51.4 35.9 51.4 39.8Q51.4 48.8 49.9 56.1Q48.4 63.4 45.3 68.7Q42.1 73.9 37.3 76.8Q32.5 79.6 25.8 79.6ZM25.8 13Q23.3 13 21.1 14.3Q18.9 15.6 17.2 18.8Q15.6 21.9 14.7 27.1Q13.7 32.2 13.7 39.8Q13.7 47.5 14.7 52.6Q15.6 57.8 17.2 60.9Q18.9 64 21.1 65.3Q23.3 66.6 25.8 66.6Q28.3 66.6 30.5 65.3Q32.7 64 34.4 60.9Q36 57.8 37 52.6Q37.9 47.5 37.9 39.8Q37.9 32.2 37 27.1Q36 21.9 34.4 18.8Q32.7 15.6 30.5 14.3Q28.3 13 25.8 13Z"/>
 <path id="d1" d="M16.8 77.6Q15.7 77.6 15.3 77.2Q14.9 76.7 14.9 75.5V18.5L8.8 24.3Q7.2 25.8 6.3 24.6L0.4 17.9Q-0.2 17.2 0.1 16.7Q0.3 16.1 1.2 15.3L16.6 0.9Q17.7 0 19 0H25.6Q27.8 0 28.2 0.5Q28.6 1 28.6 3.5V75.5Q28.6 76.6 28.2 77.1Q27.8 77.6 26.7 77.6Z"/>
